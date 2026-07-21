@@ -27,6 +27,7 @@ import (
 type Configuration struct {
 	Name        string   // Short name used for binary names, mention on command line
 	Root        string   // Specific Go root to use for this trial
+	Compiler    string   // Optional go-compatible compiler command; defaults to Go from Root
 	PgoGen      string   // Name of sub-directory to put profiles for later loading
 	PgoUse      string   // Name of sub-directory to take generated profile files
 	BuildFlags  []string // BuildFlags supplied to 'go test -c' for building (e.g., "-p 1")
@@ -65,6 +66,9 @@ func (c *Configuration) benchName(b *Benchmark, count int, randomizingBinaries b
 }
 
 func (c *Configuration) goCommandCopy() string {
+	if c.Compiler != "" {
+		return c.Compiler
+	}
 	gocmd := "go"
 	if c.rootCopy != "" {
 		gocmd = path.Join(c.rootCopy, "bin", gocmd)
@@ -153,10 +157,21 @@ func (config *Configuration) runOtherBenchmarks(b *Benchmark, cwd string, cmdEnv
 
 func (config *Configuration) compileOne(bench *Benchmark, cwd string, count int, randomizingBinaries bool) string {
 	root := config.rootCopy
+	if root == "" {
+		// Alternate compilers use the configured GOROOT directly instead of a
+		// Bent-owned copy of the standard library.
+		root = config.Root
+	}
 	gocmd := config.goCommandCopy()
 	gopath := path.Join(cwd, "gopath")
 
-	cmd := exec.Command(gocmd, "test", "-vet=off", "-c")
+	args := []string{"test"}
+	// llgo's test command does not accept the Go command's -vet flag.
+	if config.Compiler == "" {
+		args = append(args, "-vet=off")
+	}
+	args = append(args, "-c")
+	cmd := exec.Command(gocmd, args...)
 	compileTo := path.Join(dirs.wd, dirs.testBinDir, config.benchName(bench, count, randomizingBinaries))
 
 	cmd.Env = DefaultEnv()

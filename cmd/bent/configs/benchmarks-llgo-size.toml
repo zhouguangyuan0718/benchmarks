@@ -1,0 +1,21 @@
+# A small, stable subset of the Bent suites for binary-size CI.
+#
+# The packages cover parsing, version handling, probabilistic data structures,
+# hashing, and logging. They are deliberately limited to keep the five-way
+# compiler matrix practical on a GitHub hosted runner, and have been verified
+# against the pinned LLGo revision.
+
+[[Benchmarks]]
+  Name = "toml"
+
+[[Benchmarks]]
+  Name = "semver"
+
+[[Benchmarks]]
+  Name = "bloom_bloom"
+
+[[Benchmarks]]
+  Name = "cespare_mph"
+
+[[Benchmarks]]
+  Name = "uber_zap"

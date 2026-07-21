@@ -82,6 +82,7 @@ var explicitAll counterFlag // Include "-a" on "go test -c" test build ; repeati
 var shuffle = 2             // Dimensionality of (build) shuffling; 0 = none, 1 = per-benchmark, configuration ordering, 2 = bench, config pairs, 3 = across repetitions.
 var reportBuildTime = true
 var experiment = false    // Don't reset go.mod, for testing purposes
+var buildOnly = false     // Build and run AfterBuild commands, but do not execute test binaries.
 var minGoVersion = "1.22" // This is the release the toolchain started caring about versions of Go that are too new.
 
 //go:embed scripts/*
@@ -98,6 +99,7 @@ var copyConfigs = []string{
 	"benchmarks-all.toml", "benchmarks-50.toml", "benchmarks-gc.toml", "benchmarks-gcplus.toml", "benchmarks-trial.toml",
 	"configurations-sample.toml", "configurations-gollvm.toml", "configurations-cronjob.toml", "configurations-cmpjob.toml",
 	"configurations-pgo.toml", "configurations-random.toml", "suites.toml",
+	"configurations-llgo-size.toml", "benchmarks-llgo-size.toml",
 }
 
 var defaultEnv []string
@@ -156,6 +158,7 @@ func main() {
 
 	flag.BoolVar(&wikiTable, "W", wikiTable, "print benchmark info for a wiki table")
 	flag.BoolVar(&experiment, "X", experiment, "for experimental changes to 3rd party software, do not reset build/*/go.mod")
+	flag.BoolVar(&buildOnly, "build-only", buildOnly, "build binaries and AfterBuild commands, but do not run test binaries")
 
 	flag.BoolVar(&reportBuildTime, "report-build-time", reportBuildTime, "report build real/CPU time as benchmark results")
 
@@ -366,6 +369,7 @@ results will also appear in 'bench'.
 			// TODO(jfaller): I don't think we need this "/" anymore... investigate.
 			trial.Root = os.ExpandEnv(root) + "/"
 		}
+		trial.Compiler = os.ExpandEnv(trial.Compiler)
 		if len(trial.RunWrapper) > 0 {
 			// Args will be expanded later with BENT_ environment variables injected.
 			// TODO should it use concatenation of os env and configuration env?
@@ -494,7 +498,7 @@ results will also appear in 'bench'.
 	defaultEnv = inheritEnv(defaultEnv, "HOME")
 	defaultEnv = inheritEnv(defaultEnv, "SHELL")
 	for _, e := range os.Environ() {
-		if strings.HasPrefix(e, "GO") || strings.HasPrefix(e, "BENT") {
+		if strings.HasPrefix(e, "GO") || strings.HasPrefix(e, "BENT") || strings.HasPrefix(e, "LLGO") {
 			defaultEnv = append(defaultEnv, e)
 		}
 	}
@@ -663,6 +667,13 @@ results will also appear in 'bench'.
 			if config.Disabled {
 				continue
 			}
+			if config.Compiler != "" {
+				// An alternate compiler consumes the configured GOROOT directly;
+				// it does not have a standard-library tree for Bent to copy.
+				config.rootCopy = ""
+				todo.Configurations[ci] = config
+				continue
+			}
 
 			root := config.Root
 
@@ -827,6 +838,10 @@ results will also appear in 'bench'.
 
 		if verbose == 0 {
 			fmt.Println()
+		}
+
+		if buildOnly {
+			return
 		}
 
 		// As needed, create the sandbox.

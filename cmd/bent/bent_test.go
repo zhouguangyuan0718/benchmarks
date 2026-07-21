@@ -57,8 +57,8 @@ func TestBent(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Log(string(output))
-	Cs := []string{"sample", "cronjob", "cmpjob", "gollvm"}
-	Bs := []string{"all", "50", "gc", "gcplus", "trial"}
+	Cs := []string{"sample", "cronjob", "cmpjob", "gollvm", "llgo-size"}
+	Bs := []string{"all", "50", "gc", "gcplus", "trial", "llgo-size"}
 	for _, c := range Cs {
 		for _, b := range Bs {
 			cmd = bentCmd(t, "-l", "-C=configurations-"+c+".toml", "-B=benchmarks-"+b+".toml")

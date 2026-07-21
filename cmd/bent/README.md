@@ -65,7 +65,7 @@ Flags for your use:
 Suites, benchmarks and configurations appear in toml format, since that is
 somewhat more human-friendly than JSON and in particular allows comments.
 Values in these files can refer to environment variables; `PATH`, `USER`, `HOME`, `SHELL`,
-`BENT*`, and `GO*`.  Unless it is explicitly supplied, `ROOT` is defined to be `$PWD`.
+`BENT*`, `GO*`, and `LLGO*`.  Unless it is explicitly supplied, `ROOT` is defined to be `$PWD`.
 For iterated builds and benchmarks `BENT_I` is set to the iteration count, and
 for runs `BENT_BINARY` is the file name (excluding path).
 
@@ -116,6 +116,10 @@ A sample configuration entry with all the options supplied:
   Disabled = false
 ```
 The `Gc...` attributes apply to the test or benchmark compilation, the `Run...` attributes apply to the test or benchmark run.
+A configuration may set `Compiler` to an alternate Go-compatible compiler command. Bent invokes
+`<Compiler> test` directly and skips copying/installing a Go toolchain root for that configuration.
+The `-build-only` flag stops after binary construction and `AfterBuild` collection; it is useful
+for binary-size CI. See `configurations-llgo-size.toml`.
 A `RunWrapper` command receives the entire command line as arguments, plus the environment variable `BENT_BINARY` set to the filename
 (excluding path) of the binary being run (for example, "uuid_Tip") and `BENT_I` set to the run number for this binary.
 One useful example is `cpuprofile`:
@@ -195,5 +199,4 @@ and feeds the log (with all the embedded phase timings) to [phase-times](https:/
 to help spot any bad performance trends in the new CL.
 The resulting CSVs can be [imported into a spreadsheet and graphed](https://docs.google.com/spreadsheets/d/1f1rTX73ett6iKMb5LuNpnG78T7CLucQAHRKBZuI23Q4/edit?usp=sharing)
 (select the "Test" sheet and scroll down below the vast table of numbers, there is a pretty chart).
-
 
