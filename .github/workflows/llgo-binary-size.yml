@@ -76,7 +76,6 @@ jobs:
               -B=benchmarks-llgo-size.toml \
               -C=configurations-llgo-size.toml
           )
-          ci/llgo-size/build-methodbyname.sh .ci/bent-run
           ci/llgo-size/report.sh .ci/bent-run | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload binary-size results

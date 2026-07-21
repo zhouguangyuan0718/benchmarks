@@ -228,6 +228,11 @@
   Version = "@v1.19.1"
 
 [[Suites]]
+  Name = "gorm_schema"
+  Repo = "gorm.io/gorm/schema"
+  Version = "@v1.31.2"
+
+[[Suites]]
   Name = "uber_tally"
   Repo = "github.com/uber-go/tally"
   Version = "@v3.4.2+incompatible"

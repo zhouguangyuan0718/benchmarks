@@ -8,13 +8,13 @@ The workflow builds a small Bent subset in five configurations:
 4. LLGo full LTO with GlobalDCE enabled;
 5. LLGo full LTO, GlobalDCE, and the MethodByName LTO plugin.
 
-The five Bent suites are `toml`, `semver`, `bloom_bloom`, `cespare_mph`, and
-`uber_zap`. A small local `methodbyname` fixture is built with the same matrix
-as a plugin-specific guard: it contains a package-global readonly name slice
-and verifies that the plugin configuration can remove methods not named by
-`MethodByName`.
+The Bent suites are `toml`, `semver`, `bloom_bloom`, `cespare_mph`, `uber_zap`,
+and `gorm_schema`. The GORM schema package is a real MethodByName consumer: its
+package-global readonly `callbackTypes` slice supplies the callback names used
+by `reflect.Value.MethodByName`. It therefore exercises the plugin through the
+same `go test -c` path as every other result.
 
 `llgo-version.env` is the source of truth for the pinned LLGo revision and is
 the only normal push/pull-request trigger. Update `LLGO_COMMIT` to measure a
 new LLGo version. The workflow stores a Markdown summary and TSV result as an
-artifact. The currently pinned local baseline is in [baseline.md](baseline.md).
+artifact.
