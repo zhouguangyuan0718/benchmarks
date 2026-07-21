@@ -13,7 +13,6 @@
   Name = "LLGoNoLTO"
   Compiler = "$LLGO_BIN"
   Root = "$GOROOT"
-  GcEnv = ["LLGO_FUNCINFO_SITES=0"]
   AfterBuild = ["benchsize"]
 
 [[Configurations]]
@@ -21,7 +20,6 @@
   Compiler = "$LLGO_BIN"
   Root = "$GOROOT"
   BuildFlags = ["-lto=full", "-globaldce=false"]
-  GcEnv = ["LLGO_FUNCINFO_SITES=0"]
   AfterBuild = ["benchsize"]
 
 [[Configurations]]
@@ -29,7 +27,6 @@
   Compiler = "$LLGO_BIN"
   Root = "$GOROOT"
   BuildFlags = ["-lto=full"]
-  GcEnv = ["LLGO_FUNCINFO_SITES=0"]
   AfterBuild = ["benchsize"]
 
 [[Configurations]]
@@ -37,5 +34,4 @@
   Compiler = "$LLGO_BIN"
   Root = "$GOROOT"
   BuildFlags = ["-lto=full", "-lto-pass-plugin=$LLGO_LTO_PLUGIN"]
-  GcEnv = ["LLGO_FUNCINFO_SITES=0"]
   AfterBuild = ["benchsize"]
