@@ -26,7 +26,8 @@ done
 cp "$site_dir/index.html" "$pages_dir/index.html"
 cp "$site_dir/app.js" "$pages_dir/app.js"
 cp "$site_dir/style.css" "$pages_dir/style.css"
-touch "$pages_dir/.nojekyll"
+cp "$site_dir/_config.yml" "$pages_dir/_config.yml"
+rm -f "$pages_dir/.nojekyll"
 
 run_key=$(python3 - "$result_json" <<'PY'
 import json
