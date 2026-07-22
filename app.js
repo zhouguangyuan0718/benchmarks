@@ -19,6 +19,14 @@ const configLabels = {
   LLGoFullLTOGlobalDCEPlugin: "LLGo · full LTO + GlobalDCE + plugin",
 };
 
+const compactConfigLabels = {
+  Go: "Go",
+  LLGoNoLTO: "No LTO",
+  LLGoFullLTONoGlobalDCE: "Full LTO",
+  LLGoFullLTOGlobalDCE: "LTO + DCE",
+  LLGoFullLTOGlobalDCEPlugin: "LTO + DCE + P",
+};
+
 const seriesColors = ["#315efb", "#7c3aed", "#d97706", "#0f766e", "#c92a2a"];
 
 function escapeHtml(value) {
@@ -44,11 +52,19 @@ function deltaClass(delta) {
   return delta > 0 ? "bad" : delta < 0 ? "good" : "flat";
 }
 
-function formatPercentDelta(value, base, label) {
-  if (!Number.isFinite(Number(value)) || !Number.isFinite(Number(base)) || Number(base) === 0) return "";
-  const percent = ((Number(value) - Number(base)) / Number(base)) * 100;
-  const sign = percent > 0 ? "+" : "";
-  return '<span class="' + deltaClass(percent) + '">' + sign + percent.toFixed(3) + "% " + escapeHtml(label) + "</span>";
+function percentDelta(value, base) {
+  if (!Number.isFinite(Number(value)) || !Number.isFinite(Number(base)) || Number(base) === 0) return null;
+  return ((Number(value) - Number(base)) / Number(base)) * 100;
+}
+
+function formatDelta(delta, label, prominent) {
+  if (!Number.isFinite(delta)) return "";
+  const sign = delta > 0 ? "+" : "";
+  const className = deltaClass(delta);
+  if (prominent) {
+    return '<span class="percent-delta ' + className + '">' + sign + delta.toFixed(3) + '%</span><span class="delta-label">' + escapeHtml(label) + "</span>";
+  }
+  return '<span class="baseline-delta ' + className + '">' + sign + delta.toFixed(3) + "% " + escapeHtml(label) + "</span>";
 }
 
 function shortSha(value) {
@@ -122,42 +138,40 @@ function comparisonCell(benchmark, config, otherBenchmark) {
   }
   const value = benchmark.values[config];
   const goValue = benchmark.values.Go;
-  const relative = config === "Go" ? '<span class="flat">reference</span>' : formatPercentDelta(value, goValue, "vs Go");
+  const relative = config === "Go"
+    ? '<span class="flat reference">reference</span>'
+    : formatDelta(percentDelta(value, goValue), "vs Go", true);
   const previous = otherBenchmark && otherBenchmark.values && otherBenchmark.values[config] != null
-    ? formatPercentDelta(value, otherBenchmark.values[config], "vs baseline")
+    ? formatDelta(percentDelta(value, otherBenchmark.values[config]), "vs old", false)
     : "";
   return '<td class="comparison-cell"><strong class="size-value">' + formatBytes(value) + "</strong>" +
-    "<small>" + relative + "</small>" + (previous ? "<small>" + previous + "</small>" : "") + "</td>";
+    '<div class="relative-delta">' + relative + "</div>" + (previous ? '<div class="previous-delta">' + previous + "</div>" : "") + "</td>";
 }
 
 function renderComparison(newer, baseline) {
-  const head = document.querySelector("#comparison-head");
-  const body = document.querySelector("#comparison-body");
+  const grid = document.querySelector("#comparison-grid");
   const newerByName = benchmarkMap(newer);
   const baselineByName = baseline ? benchmarkMap(baseline) : new Map();
   const benchmarkNames = Array.from(new Set(Array.from(newerByName.keys()).concat(Array.from(baselineByName.keys())))).sort();
 
   const newerHeading = "Newer · " + runNumber(newer.run);
-  const baselineHeading = baseline ? "Baseline · " + runNumber(baseline.run) : "Baseline";
-  head.innerHTML = "<tr><th>Benchmark</th><th>Build mode</th><th>" + escapeHtml(newerHeading) + "</th>" +
-    "<th>" + escapeHtml(baselineHeading) + "</th></tr>";
-  body.replaceChildren();
-  for (const name of benchmarkNames) {
+  const baselineHeading = baseline ? "Older · " + runNumber(baseline.run) : "Older";
+  grid.innerHTML = benchmarkNames.map(function (name) {
     const newerBenchmark = newerByName.get(name);
     const baselineBenchmark = baselineByName.get(name);
-    for (let index = 0; index < configs.length; index++) {
-      const config = configs[index];
-      const row = document.createElement("tr");
-      row.innerHTML = (index === 0 ? '<th class="benchmark-group" scope="rowgroup" rowspan="' + configs.length + '">' + escapeHtml(name) + "</th>" : "") +
-        '<th class="config-mode" scope="row">' + escapeHtml(configLabels[config] || config) + "</th>" +
-        comparisonCell(newerBenchmark, config, baselineBenchmark) +
-        comparisonCell(baselineBenchmark, config, null);
-      body.appendChild(row);
-    }
-  }
+    const rows = configs.map(function (config) {
+      const label = configLabels[config] || config;
+      return "<tr><th class=\"config-mode\" scope=\"row\"><abbr title=\"" + escapeHtml(label) + "\">" +
+        escapeHtml(compactConfigLabels[config] || label) + "</abbr></th>" +
+        comparisonCell(baselineBenchmark, config, null) +
+        comparisonCell(newerBenchmark, config, baselineBenchmark) + "</tr>";
+    }).join("");
+    return '<article class="benchmark-card"><h3>' + escapeHtml(name) + "</h3><table><thead><tr><th>Mode</th><th>" +
+      escapeHtml(baselineHeading) + "</th><th>" + escapeHtml(newerHeading) + "</th></tr></thead><tbody>" + rows + "</tbody></table></article>";
+  }).join("");
   document.querySelector("#table-note").textContent = baseline
-    ? "Each run has its own column. Every LLGo cell shows its difference from Go; the newer column also shows its difference from the selected baseline."
-    : "Every LLGo cell shows its difference from Go in the same run.";
+    ? "Older results are on the left. Newer LLGo results show the prominent difference from Go and the smaller difference from the selected older run."
+    : "Each LLGo result shows its difference from Go in the same run.";
 }
 
 function renderHistoryTable(runs) {
