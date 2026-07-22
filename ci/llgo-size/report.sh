@@ -16,6 +16,9 @@ configs=(
 
 summary="$result_dir/summary.md"
 tsv="$result_dir/total-bytes.tsv"
+raw_dir="$result_dir/raw"
+json="$result_dir/results.json"
+mkdir -p "$raw_dir"
 
 printf '%s\n' '# LLGo binary-size CI' > "$summary"
 printf '%s\n\n' 'All values are ELF file sizes in bytes, collected by Bent `benchsize`.' >> "$summary"
@@ -63,5 +66,85 @@ for benchmark in "${benchmarks[@]}"; do
   printf '\n' >> "$tsv"
   printf '\n' >> "$summary"
 done
+
+
+find "$bench_dir" -maxdepth 1 -type f -name '*.benchsize' -exec cp -f {} "$raw_dir/" \;
+
+export LLGO_SIZE_TSV="$tsv"
+export LLGO_SIZE_JSON="$json"
+python3 - <<'PY'
+import csv
+import json
+import os
+from datetime import datetime, timezone
+
+tsv = os.environ["LLGO_SIZE_TSV"]
+output = os.environ["LLGO_SIZE_JSON"]
+configs = [
+    "Go",
+    "LLGoNoLTO",
+    "LLGoFullLTONoGlobalDCE",
+    "LLGoFullLTOGlobalDCE",
+    "LLGoFullLTOGlobalDCEPlugin",
+]
+
+benchmarks = []
+with open(tsv, newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f, delimiter="\t"):
+        benchmarks.append({
+            "name": row["benchmark"],
+            "values": {name: int(row[name]) for name in configs},
+        })
+
+def env(name, fallback=""):
+    return os.environ.get(name) or os.environ.get(fallback, "")
+
+def number(name, fallback):
+    value = env(name, fallback)
+    try:
+        return int(value)
+    except ValueError:
+        return None
+
+repository = env("LLGO_SIZE_REPOSITORY", "GITHUB_REPOSITORY")
+run_id = env("LLGO_SIZE_RUN_ID", "GITHUB_RUN_ID")
+workflow_url = os.environ.get("LLGO_SIZE_WORKFLOW_URL", "")
+if not workflow_url and repository and run_id:
+    workflow_url = "https://github.com/" + repository + "/actions/runs/" + run_id
+
+run = {
+    "id": run_id,
+    "attempt": number("LLGO_SIZE_RUN_ATTEMPT", "GITHUB_RUN_ATTEMPT"),
+    "number": number("LLGO_SIZE_RUN_NUMBER", "GITHUB_RUN_NUMBER"),
+    "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    "repository": repository,
+    "sourceCommit": env("LLGO_SIZE_SOURCE_COMMIT", "GITHUB_SHA"),
+    "ref": env("LLGO_SIZE_REF", "GITHUB_REF_NAME"),
+    "llgoRepository": os.environ.get("LLGO_REPOSITORY", ""),
+    "llgoCommit": os.environ.get("LLGO_COMMIT", ""),
+    "goVersion": os.environ.get("GO_VERSION", ""),
+    "llvmVersion": os.environ.get("LLVM_VERSION", ""),
+    "event": env("LLGO_SIZE_EVENT", "GITHUB_EVENT_NAME"),
+    "workflowUrl": workflow_url,
+}
+
+document = {
+    "schemaVersion": 1,
+    "format": "bent-benchsize",
+    "run": run,
+    "configs": configs,
+    "metric": "total-bytes",
+    "benchmarks": benchmarks,
+    "native": {
+        "summary": "summary.md",
+        "tsv": "total-bytes.tsv",
+        "rawDir": "raw",
+    },
+}
+
+with open(output, "w", encoding="utf-8") as f:
+    json.dump(document, f, indent=2, sort_keys=False)
+    f.write("\n")
+PY
 
 cat "$summary"

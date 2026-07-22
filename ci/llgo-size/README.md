@@ -23,3 +23,10 @@ the plugin configuration does not require a forced `-a` rebuild.
 the only normal push/pull-request trigger. Update `LLGO_COMMIT` to measure a
 new LLGo version. The workflow stores a Markdown summary and TSV result as an
 artifact.
+
+
+## Publishing and history
+
+The workflow keeps Bent's native benchsize files, the existing Markdown summary, and TSV report in the uploaded artifact. It also emits results.json as a small publication index derived from those native records; the raw files remain the source for detailed inspection.
+
+For pushes to ci/llgo-binary-size and manual runs from that branch, the workflow copies the structured result into the pages branch. The static page at the Pages root lists all published runs and lets you compare any two runs by benchmark and configuration. Pull requests still build and upload an artifact but do not modify the history.

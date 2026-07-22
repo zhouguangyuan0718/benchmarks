@@ -2,15 +2,27 @@ name: LLGo binary size
 
 on:
   push:
+    branches:
+      - ci/llgo-binary-size
     paths:
-      - ci/llgo-size/llgo-version.env
+      - .github/workflows/llgo-binary-size.yml
+      - ci/llgo-size/**
+      - cmd/bent/configs/benchmarks-llgo-size.toml
+      - cmd/bent/configs/configurations-llgo-size.toml
   pull_request:
     paths:
-      - ci/llgo-size/llgo-version.env
+      - .github/workflows/llgo-binary-size.yml
+      - ci/llgo-size/**
+      - cmd/bent/configs/benchmarks-llgo-size.toml
+      - cmd/bent/configs/configurations-llgo-size.toml
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: llgo-binary-size-pages
+  cancel-in-progress: false
 
 jobs:
   binary-size:
@@ -84,4 +96,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: llgo-binary-size
-          path: .ci/bent-run/results
+          if-no-files-found: error
+
+      - name: Publish binary-size history to Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/ci/llgo-binary-size'
+        env:
+          PAGES_TOKEN: ${ secrets.GITHUB_TOKEN }
+        run: |
+          set -euo pipefail
+          pages_dir="$GITHUB_WORKSPACE/.ci/pages"
+          git clone --depth=1 --branch pages \
+            "https://x-access-token:${PAGES_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "$pages_dir"
+          ci/llgo-size/publish.sh \
+            .ci/bent-run/results \
+            "$pages_dir" \
+            ci/llgo-size/site
