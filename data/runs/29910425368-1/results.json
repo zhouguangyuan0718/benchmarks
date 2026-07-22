@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "format": "bent-benchsize",
+  "run": {
+    "id": "29910425368",
+    "attempt": 1,
+    "number": 15,
+    "createdAt": "2026-07-22T11:15:00.980162Z",
+    "repository": "zhouguangyuan0718/benchmarks",
+    "sourceCommit": "40bedb5b4bbd48e9ed0d3b46ed9219a8ba24639a",
+    "ref": "ci/llgo-binary-size",
+    "llgoRepository": "zhouguangyuan0718/llgo",
+    "llgoCommit": "a94aa2c93b94d0e00663f72700195c1fb2058822",
+    "goVersion": "1.26.2",
+    "llvmVersion": "19",
+    "event": "push",
+    "workflowUrl": "https://github.com/zhouguangyuan0718/benchmarks/actions/runs/29910425368"
+  },
+  "configs": [
+    "Go",
+    "LLGoNoLTO",
+    "LLGoFullLTONoGlobalDCE",
+    "LLGoFullLTOGlobalDCE",
+    "LLGoFullLTOGlobalDCEPlugin"
+  ],
+  "metric": "total-bytes",
+  "benchmarks": [
+    {
+      "name": "Aws_restjson",
+      "values": {
+        "Go": 14639564,
+        "LLGoNoLTO": 14955536,
+        "LLGoFullLTONoGlobalDCE": 16255744,
+        "LLGoFullLTOGlobalDCE": 12421480,
+        "LLGoFullLTOGlobalDCEPlugin": 12421480
+      }
+    },
+    {
+      "name": "Gorm_schema",
+      "values": {
+        "Go": 9421659,
+        "LLGoNoLTO": 8271280,
+        "LLGoFullLTONoGlobalDCE": 8763040,
+        "LLGoFullLTOGlobalDCE": 7649528,
+        "LLGoFullLTOGlobalDCEPlugin": 6055640
+      }
+    },
+    {
+      "name": "Hugo_hugolib",
+      "values": {
+        "Go": 53443378,
+        "LLGoNoLTO": 53612032,
+        "LLGoFullLTONoGlobalDCE": 58475528,
+        "LLGoFullLTOGlobalDCE": 57159272,
+        "LLGoFullLTOGlobalDCEPlugin": 57159336
+      }
+    },
+    {
+      "name": "K8s_workqueue",
+      "values": {
+        "Go": 10168201,
+        "LLGoNoLTO": 12401024,
+        "LLGoFullLTONoGlobalDCE": 13470344,
+        "LLGoFullLTOGlobalDCE": 12870024,
+        "LLGoFullLTOGlobalDCEPlugin": 12870024
+      }
+    },
+    {
+      "name": "Toml",
+      "values": {
+        "Go": 7213510,
+        "LLGoNoLTO": 7099088,
+        "LLGoFullLTONoGlobalDCE": 7520008,
+        "LLGoFullLTOGlobalDCE": 5710608,
+        "LLGoFullLTOGlobalDCEPlugin": 5710608
+      }
+    },
+    {
+      "name": "Uber_zap",
+      "values": {
+        "Go": 8729830,
+        "LLGoNoLTO": 13312080,
+        "LLGoFullLTONoGlobalDCE": 14451840,
+        "LLGoFullLTOGlobalDCE": 10522040,
+        "LLGoFullLTOGlobalDCEPlugin": 10521976
+      }
+    }
+  ],
+  "native": {
+    "summary": "summary.md",
+    "tsv": "total-bytes.tsv",
+    "timingSummary": "timing-summary.md",
+    "buildTimes": "build-times.tsv",
+    "downloadTimings": "download-timings.log",
+    "rawDir": "raw"
+  }
+}

@@ -1,0 +1,192 @@
+
+[bent-download] start benchmark=toml cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/toml command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v github.com/BurntSushi/toml@v1.3.2 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading github.com/BurntSushi/toml v1.3.2
+go: added github.com/BurntSushi/toml v1.3.2
+[bent-download] end benchmark=toml status=0 duration_ms=387
+
+[bent-download] start benchmark=aws_restjson cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/aws_restjson command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v github.com/aws/aws-sdk-go/private/protocol/restjson@v1.41.1 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading github.com/aws/aws-sdk-go v1.41.1
+go: downloading github.com/jmespath/go-jmespath v0.4.0
+go: module github.com/aws/aws-sdk-go is deprecated: aws-sdk-go is deprecated. Use aws-sdk-go-v2.
+go: added github.com/aws/aws-sdk-go v1.41.1
+go: added github.com/jmespath/go-jmespath v0.4.0
+[bent-download] end benchmark=aws_restjson status=0 duration_ms=3189
+
+[bent-download] start benchmark=hugo_hugolib cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/hugo_hugolib command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v github.com/gohugoio/hugo/hugolib@v0.88.1 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading github.com/gohugoio/hugo v0.88.1
+go: downloading github.com/bep/gitmap v1.1.2
+go: downloading github.com/armon/go-radix v1.0.0
+go: downloading github.com/fsnotify/fsnotify v1.4.9
+go: downloading github.com/gobuffalo/flect v0.2.3
+go: downloading github.com/gobwas/glob v0.2.3
+go: downloading github.com/mitchellh/mapstructure v1.4.1
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/spf13/afero v1.6.0
+go: downloading github.com/spf13/cast v1.4.1
+go: downloading golang.org/x/sync v0.0.0-20210220032951-036812b2e83c
+go: downloading github.com/fortytw2/leaktest v1.3.0
+go: downloading github.com/frankban/quicktest v1.13.1
+go: downloading github.com/gohugoio/testmodBuilder/mods v0.0.0-20190520184928-c56af20f2e95
+go: downloading github.com/google/go-cmp v0.5.6
+go: downloading github.com/sanity-io/litter v1.5.1
+go: downloading github.com/spf13/jwalterweatherman v1.1.0
+go: downloading golang.org/x/sys v0.0.0-20210630005230-0f9fa26af87c
+go: downloading github.com/BurntSushi/locker v0.0.0-20171006230638-a6e239ea1c69
+go: downloading github.com/pelletier/go-toml/v2 v2.0.0-beta.3.0.20210727221244-fa0796069526
+go: downloading golang.org/x/text v0.3.7
+go: downloading github.com/PuerkitoBio/purell v1.1.1
+go: downloading github.com/pelletier/go-toml v1.9.3
+go: downloading github.com/alecthomas/chroma v0.9.2
+go: downloading github.com/jdkato/prose v1.2.1
+go: downloading github.com/kyokomi/emoji/v2 v2.2.8
+go: downloading github.com/mitchellh/hashstructure v1.1.0
+go: downloading github.com/olekukonko/tablewriter v0.0.5
+go: downloading github.com/spf13/pflag v1.0.5
+go: downloading github.com/gohugoio/locales v0.14.0
+go: downloading github.com/gohugoio/localescompressed v0.14.0
+go: downloading github.com/gohugoio/go-i18n/v2 v2.1.3-0.20210430103248-4c28c89f8013
+go: downloading gopkg.in/yaml.v2 v2.4.0
+go: downloading github.com/bep/debounce v1.2.0
+go: downloading github.com/rogpeppe/go-internal v1.8.0
+go: downloading github.com/niklasfasching/go-org v1.5.0
+go: downloading golang.org/x/net v0.0.0-20210614182718-04defd469f4e
+go: downloading github.com/disintegration/gift v1.2.1
+go: downloading golang.org/x/image v0.0.0-20210220032944-ac19c3e999fb
+go: downloading github.com/cli/safeexec v1.0.0
+go: downloading github.com/bep/godartsass v0.12.0
+go: downloading github.com/bep/golibsass v1.0.0
+go: downloading github.com/kr/pretty v0.3.0
+go: downloading github.com/mattn/go-isatty v0.0.13
+go: downloading github.com/PuerkitoBio/urlesc v0.0.0-20170810143723-de5bf2ad4578
+go: downloading github.com/mattn/go-runewidth v0.0.9
+go: downloading github.com/tdewolff/minify/v2 v2.9.21
+go: downloading github.com/bep/gowebp v0.1.0
+go: downloading github.com/muesli/smartcrop v0.3.0
+go: downloading github.com/bep/tmc v0.5.1
+go: downloading github.com/rwcarlsen/goexif v0.0.0-20190401172101-9e8deecbddbd
+go: downloading github.com/getkin/kin-openapi v0.75.0
+go: downloading github.com/ghodss/yaml v1.0.0
+go: downloading golang.org/x/xerrors v0.0.0-20200804184101-5ec99f83aff1
+go: downloading google.golang.org/protobuf v1.27.1
+go: downloading github.com/kr/text v0.2.0
+go: downloading github.com/dlclark/regexp2 v1.4.0
+go: downloading github.com/danwakefield/fnmatch v0.0.0-20160403171240-cbb64ac3d964
+go: downloading github.com/russross/blackfriday v1.5.3-0.20200218234912-41c5fccfd6f6
+go: downloading github.com/yuin/goldmark v1.4.0
+go: downloading github.com/yuin/goldmark-highlighting v0.0.0-20200307114337-60d527fdb691
+go: downloading github.com/miekg/mmark v1.3.6
+go: downloading github.com/tdewolff/parse/v2 v2.5.19
+go: downloading github.com/evanw/esbuild v0.12.24
+go: downloading github.com/go-openapi/jsonpointer v0.19.5
+go: downloading github.com/BurntSushi/toml v0.3.1
+go: downloading github.com/go-openapi/swag v0.19.5
+go: downloading github.com/mailru/easyjson v0.0.0-20190626092158-b2ccc519800e
+go: added github.com/BurntSushi/locker v0.0.0-20171006230638-a6e239ea1c69
+go: added github.com/BurntSushi/toml v0.3.1
+go: added github.com/PuerkitoBio/purell v1.1.1
+go: added github.com/PuerkitoBio/urlesc v0.0.0-20170810143723-de5bf2ad4578
+go: added github.com/alecthomas/chroma v0.9.2
+go: added github.com/armon/go-radix v1.0.0
+go: added github.com/bep/debounce v1.2.0
+go: added github.com/bep/gitmap v1.1.2
+go: added github.com/bep/godartsass v0.12.0
+go: added github.com/bep/golibsass v1.0.0
+go: added github.com/bep/gowebp v0.1.0
+go: added github.com/bep/tmc v0.5.1
+go: added github.com/cli/safeexec v1.0.0
+go: added github.com/danwakefield/fnmatch v0.0.0-20160403171240-cbb64ac3d964
+go: added github.com/disintegration/gift v1.2.1
+go: added github.com/dlclark/regexp2 v1.4.0
+go: added github.com/evanw/esbuild v0.12.24
+go: added github.com/fsnotify/fsnotify v1.4.9
+go: added github.com/getkin/kin-openapi v0.75.0
+go: added github.com/ghodss/yaml v1.0.0
+go: added github.com/go-openapi/jsonpointer v0.19.5
+go: added github.com/go-openapi/swag v0.19.5
+go: added github.com/gobuffalo/flect v0.2.3
+go: added github.com/gobwas/glob v0.2.3
+go: added github.com/gohugoio/go-i18n/v2 v2.1.3-0.20210430103248-4c28c89f8013
+go: added github.com/gohugoio/hugo v0.88.1
+go: added github.com/gohugoio/locales v0.14.0
+go: added github.com/gohugoio/localescompressed v0.14.0
+go: added github.com/jdkato/prose v1.2.1
+go: added github.com/kyokomi/emoji/v2 v2.2.8
+go: added github.com/mailru/easyjson v0.0.0-20190626092158-b2ccc519800e
+go: added github.com/mattn/go-isatty v0.0.13
+go: added github.com/mattn/go-runewidth v0.0.9
+go: added github.com/miekg/mmark v1.3.6
+go: added github.com/mitchellh/hashstructure v1.1.0
+go: added github.com/mitchellh/mapstructure v1.4.1
+go: added github.com/muesli/smartcrop v0.3.0
+go: added github.com/niklasfasching/go-org v1.5.0
+go: added github.com/olekukonko/tablewriter v0.0.5
+go: added github.com/pelletier/go-toml/v2 v2.0.0-beta.3.0.20210727221244-fa0796069526
+go: added github.com/pkg/errors v0.9.1
+go: added github.com/rogpeppe/go-internal v1.8.0
+go: added github.com/russross/blackfriday v1.5.3-0.20200218234912-41c5fccfd6f6
+go: added github.com/rwcarlsen/goexif v0.0.0-20190401172101-9e8deecbddbd
+go: added github.com/sanity-io/litter v1.5.1
+go: added github.com/spf13/afero v1.6.0
+go: added github.com/spf13/cast v1.4.1
+go: added github.com/spf13/jwalterweatherman v1.1.0
+go: added github.com/spf13/pflag v1.0.5
+go: added github.com/tdewolff/minify/v2 v2.9.21
+go: added github.com/tdewolff/parse/v2 v2.5.19
+go: added github.com/yuin/goldmark v1.4.0
+go: added github.com/yuin/goldmark-highlighting v0.0.0-20200307114337-60d527fdb691
+go: added golang.org/x/image v0.0.0-20210220032944-ac19c3e999fb
+go: added golang.org/x/net v0.0.0-20210614182718-04defd469f4e
+go: added golang.org/x/sync v0.0.0-20210220032951-036812b2e83c
+go: added golang.org/x/sys v0.0.0-20210630005230-0f9fa26af87c
+go: added golang.org/x/text v0.3.7
+go: added google.golang.org/protobuf v1.27.1
+go: added gopkg.in/yaml.v2 v2.4.0
+[bent-download] end benchmark=hugo_hugolib status=0 duration_ms=16548
+
+[bent-download] start benchmark=k8s_workqueue cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/k8s_workqueue command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v k8s.io/client-go/util/workqueue@v0.22.2 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading k8s.io/client-go v0.22.2
+go: downloading k8s.io/apimachinery v0.22.2
+go: downloading golang.org/x/time v0.0.0-20210723032227-1f47c861a9ac
+go: downloading github.com/google/go-cmp v0.5.5
+go: downloading k8s.io/klog/v2 v2.9.0
+go: downloading github.com/go-logr/logr v0.4.0
+go: added github.com/go-logr/logr v0.4.0
+go: added golang.org/x/time v0.0.0-20210723032227-1f47c861a9ac
+go: added k8s.io/apimachinery v0.22.2
+go: added k8s.io/client-go v0.22.2
+go: added k8s.io/klog/v2 v2.9.0
+[bent-download] end benchmark=k8s_workqueue status=0 duration_ms=2442
+
+[bent-download] start benchmark=uber_zap cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/uber_zap command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v go.uber.org/zap/zapcore@v1.19.1 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading go.uber.org/zap v1.19.1
+go: downloading go.uber.org/atomic v1.7.0
+go: downloading go.uber.org/multierr v1.6.0
+go: downloading github.com/benbjohnson/clock v1.1.0
+go: downloading github.com/pkg/errors v0.8.1
+go: downloading github.com/stretchr/testify v1.7.0
+go: downloading go.uber.org/goleak v1.1.11-0.20210813005559-691160354723
+go: downloading gopkg.in/yaml.v2 v2.2.8
+go: downloading gopkg.in/yaml.v3 v3.0.0-20210107192922-496545a6307b
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: added go.uber.org/atomic v1.7.0
+go: added go.uber.org/multierr v1.6.0
+go: added go.uber.org/zap v1.19.1
+[bent-download] end benchmark=uber_zap status=0 duration_ms=2223
+
+[bent-download] start benchmark=gorm_schema cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/gorm_schema command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v gorm.io/gorm/schema@v1.31.2 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading gorm.io/gorm v1.31.2
+go: downloading github.com/jinzhu/inflection v1.0.0
+go: downloading github.com/jinzhu/now v1.1.5
+go: downloading golang.org/x/text v0.20.0
+go: added github.com/jinzhu/inflection v1.0.0
+go: added github.com/jinzhu/now v1.1.5
+go: added golang.org/x/text v0.20.0
+go: added gorm.io/gorm v1.31.2
+[bent-download] end benchmark=gorm_schema status=0 duration_ms=1932
