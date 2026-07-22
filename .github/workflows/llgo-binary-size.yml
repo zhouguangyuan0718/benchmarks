@@ -4,15 +4,11 @@ on:
   push:
     branches:
       - ci/llgo-binary-size
-    paths:
-      - .github/workflows/llgo-binary-size.yml
-      - ci/llgo-size/**
-      - cmd/bent/**
+    paths-ignore:
+      - ci/llgo-size/site/**
   pull_request:
-    paths:
-      - .github/workflows/llgo-binary-size.yml
-      - ci/llgo-size/**
-      - cmd/bent/**
+    paths-ignore:
+      - ci/llgo-size/site/**
   workflow_dispatch:
 
 permissions:
