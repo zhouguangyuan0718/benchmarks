@@ -96,12 +96,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: llgo-binary-size
+          path: .ci/bent-run/results
           if-no-files-found: error
 
       - name: Publish binary-size history to Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/ci/llgo-binary-size'
         env:
-          PAGES_TOKEN: ${ secrets.GITHUB_TOKEN }
+          PAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           pages_dir="$GITHUB_WORKSPACE/.ci/pages"
