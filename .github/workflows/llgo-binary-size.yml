@@ -59,7 +59,7 @@ jobs:
           }
           time_command "APT package index update" sudo apt-get update
           time_command "APT package installation" \
-            sudo apt-get install -y cmake lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-dev ninja-build \
+            sudo apt-get install -y cmake clang-${LLVM_VERSION} lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-dev ninja-build \
               libuv1-dev libgc-dev libffi-dev
       - name: Check out pinned LLGo
         run: |
@@ -88,7 +88,7 @@ jobs:
             echo "::endgroup::"
           }
           export GOROOT="$(go env GOROOT)"
-          export PATH="$GOROOT/bin:$PATH"
+          export PATH="$GOROOT/bin:/usr/lib/llvm-${LLVM_VERSION}/bin:$PATH"
           export LLGO_ROOT="$GITHUB_WORKSPACE/.ci/llgo"
           (
             cd "$LLGO_ROOT"
@@ -116,7 +116,11 @@ jobs:
             echo "::endgroup::"
           }
           export GOROOT="$(go env GOROOT)"
-          export PATH="$GOROOT/bin:$PATH"
+          export PATH="$GOROOT/bin:/usr/lib/llvm-${LLVM_VERSION}/bin:$PATH"
+          echo "[toolchain] selected llvm-config:"
+          llvm-config --version
+          echo "[toolchain] selected clang++:"
+          clang++ --version
           time_command "Build Bent command" go build -o .ci/bent ./cmd/bent
           mkdir -p .ci/bent-run
           export BENT_REAL_GO="$GOROOT/bin/go"
