@@ -197,11 +197,9 @@ func (config *Configuration) compileOne(bench *Benchmark, cwd string, count int,
 
 	cmd.Args = append(cmd.Args, "-o", compileTo)
 	cmd.Args = append(cmd.Args, sliceExpandEnv(bench.BuildFlags, cmd.Env)...)
-	// Instead of cleaning the cache, specify -a; cache use changed with 1.20, which made builds take much longer.
-	if !randomizingBinaries {
-		// For now, not interesting in benchmarking speed build speed when randomizing
-		cmd.Args = append(cmd.Args, "-a")
-	}
+	// Keep the package cache usable across configurations.  Callers that need a
+	// forced rebuild can still pass Bent's explicit -a flag; ordinary size runs
+	// should compile each configuration once without invalidating the cache.
 	cmd.Args = append(cmd.Args, sliceExpandEnv(config.BuildFlags, cmd.Env)...)
 
 	if config.PgoUse != "" {
