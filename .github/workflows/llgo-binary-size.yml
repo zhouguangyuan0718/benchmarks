@@ -49,49 +49,100 @@ jobs:
 
       - name: Install LLVM and CMake dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake clang-${LLVM_VERSION} lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-dev ninja-build \
-            libuv1-dev libgc-dev libffi-dev
-
+          set -euo pipefail
+          time_command() {
+            local label="$1"
+            shift
+            echo "::group::$label"
+            /usr/bin/time -f "[timing] $label | real=%E user=%U sys=%S maxrss=%MKB" "$@"
+            echo "::endgroup::"
+          }
+          time_command "APT package index update" sudo apt-get update
+          time_command "APT package installation" \
+            sudo apt-get install -y cmake-${LLVM_VERSION} lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-dev ninja-build \
+              libuv1-dev libgc-dev libffi-dev
       - name: Check out pinned LLGo
         run: |
-          git clone --filter=blob:none --no-checkout "https://github.com/${LLGO_REPOSITORY}.git" .ci/llgo
-          git -C .ci/llgo fetch --no-tags --depth=1 origin "$LLGO_COMMIT"
-          git -C .ci/llgo checkout --detach "$LLGO_COMMIT"
-
+          set -euo pipefail
+          time_command() {
+            local label="$1"
+            shift
+            echo "::group::$label"
+            /usr/bin/time -f "[timing] $label | real=%E user=%U sys=%S maxrss=%MKB" "$@"
+            echo "::endgroup::"
+          }
+          time_command "Clone pinned LLGo repository" \
+            git clone --progress --filter=blob:none --no-checkout "https://github.com/${LLGO_REPOSITORY}.git" .ci/llgo
+          time_command "Fetch pinned LLGo commit" \
+            git -C .ci/llgo fetch --progress --no-tags --depth=1 origin "$LLGO_COMMIT"
+          time_command "Check out pinned LLGo commit" \
+            git -C .ci/llgo checkout --detach "$LLGO_COMMIT"
       - name: Build LLGo and the LTO plugin
         run: |
+          set -euo pipefail
+          time_command() {
+            local label="$1"
+            shift
+            echo "::group::$label"
+            /usr/bin/time -f "[timing] $label | real=%E user=%U sys=%S maxrss=%MKB" "$@"
+            echo "::endgroup::"
+          }
           export GOROOT="$(go env GOROOT)"
           export PATH="$GOROOT/bin:$PATH"
           export LLGO_ROOT="$GITHUB_WORKSPACE/.ci/llgo"
           (
             cd "$LLGO_ROOT"
-            go build -tags=dev -o "$LLGO_ROOT/llgo" ./cmd/llgo
+            time_command "Download LLGo Go modules" go mod download -x
+            time_command "Build LLGo command" go build -tags=dev -o "$LLGO_ROOT/llgo" ./cmd/llgo
           )
-          cmake -S "$LLGO_ROOT/ltoplugin" -B "$LLGO_ROOT/ltoplugin/build" \
-            -DLLVM_DIR="/usr/lib/llvm-${LLVM_VERSION}/lib/cmake/llvm" \
-            -DCMAKE_BUILD_TYPE=Release -G Ninja
-          cmake --build "$LLGO_ROOT/ltoplugin/build" --parallel 2
-
+          time_command "Configure LLGo LTO plugin" \
+            cmake -S "$LLGO_ROOT/ltoplugin" -B "$LLGO_ROOT/ltoplugin/build" \
+              -DLLVM_DIR="/usr/lib/llvm-${LLVM_VERSION}/lib/cmake/llvm" \
+              -DCMAKE_BUILD_TYPE=Release -G Ninja
+          time_command "Build LLGo LTO plugin" \
+            cmake --build "$LLGO_ROOT/ltoplugin/build" --parallel 2 --verbose
       - name: Build five binary-size configurations with Bent
         env:
           LLGO_BIN: ${{ github.workspace }}/.ci/llgo/llgo
           LLGO_LTO_PLUGIN: ${{ github.workspace }}/.ci/llgo/ltoplugin/build/LLGOLTOPlugin.so
           LLGO_ROOT: ${{ github.workspace }}/.ci/llgo
         run: |
+          set -euo pipefail
+          time_command() {
+            local label="$1"
+            shift
+            echo "::group::$label"
+            /usr/bin/time -f "[timing] $label | real=%E user=%U sys=%S maxrss=%MKB" "$@"
+            echo "::endgroup::"
+          }
           export GOROOT="$(go env GOROOT)"
           export PATH="$GOROOT/bin:$PATH"
-          go build -o .ci/bent ./cmd/bent
+          time_command "Build Bent command" go build -o .ci/bent ./cmd/bent
           mkdir -p .ci/bent-run
+          export BENT_REAL_GO="$GOROOT/bin/go"
+          export BENT_TIMING_LOG="$GITHUB_WORKSPACE/.ci/bent-run/download-timings.log"
+          export PATH="$GITHUB_WORKSPACE/ci/llgo-size/bin:$PATH"
+          print_download_log() {
+            if [[ -s "$BENT_TIMING_LOG" ]]; then
+              echo "::group::Bent dependency download timings and output"
+              cat "$BENT_TIMING_LOG"
+              echo "::endgroup::"
+            else
+              echo "[timing] Bent did not record dependency downloads"
+            fi
+          }
+          trap print_download_log EXIT
           (
             cd .ci/bent-run
-            "$GITHUB_WORKSPACE/.ci/bent" -I
-            "$GITHUB_WORKSPACE/.ci/bent" -build-only \
-              -B=benchmarks-llgo-size.toml \
-              -C=configurations-llgo-size.toml
+            time_command "Bent initialize run directory" \
+              "$GITHUB_WORKSPACE/.ci/bent" -I
+            time_command "Bent dependency acquisition and five-configuration build" \
+              "$GITHUB_WORKSPACE/.ci/bent" -v -report-build-time -build-only \
+                -B=benchmarks-llgo-size.toml \
+                -C=configurations-llgo-size.toml
           )
-          ci/llgo-size/report.sh .ci/bent-run | tee -a "$GITHUB_STEP_SUMMARY"
-
+          time_command "Generate binary-size report" \
+            bash -c 'set -o pipefail; ci/llgo-size/report.sh .ci/bent-run | tee -a "$GITHUB_STEP_SUMMARY"'
       - name: Upload binary-size results
         uses: actions/upload-artifact@v4
         with:

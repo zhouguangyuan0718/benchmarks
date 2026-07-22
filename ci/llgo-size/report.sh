@@ -2,6 +2,7 @@
 set -euo pipefail
 
 run_dir=$1
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 bench_dir="$run_dir/bench"
 result_dir="$run_dir/results"
 mkdir -p "$result_dir"
@@ -18,6 +19,8 @@ summary="$result_dir/summary.md"
 tsv="$result_dir/total-bytes.tsv"
 raw_dir="$result_dir/raw"
 json="$result_dir/results.json"
+build_tsv="$result_dir/build-times.tsv"
+timing_summary="$result_dir/timing-summary.md"
 mkdir -p "$raw_dir"
 
 printf '%s\n' '# LLGo binary-size CI' > "$summary"
@@ -69,6 +72,14 @@ done
 
 
 find "$bench_dir" -maxdepth 1 -type f -name '*.benchsize' -exec cp -f {} "$raw_dir/" \;
+
+find "$bench_dir" -maxdepth 1 -type f -name '*.build' -exec cp -f {} "$raw_dir/" \;
+: > "$result_dir/download-timings.log"
+if [[ -s "$run_dir/download-timings.log" ]]; then
+  cp "$run_dir/download-timings.log" "$result_dir/download-timings.log"
+fi
+
+python3 "$script_dir/timing-report.py" "$bench_dir" "$build_tsv" "$timing_summary"
 
 export LLGO_SIZE_TSV="$tsv"
 export LLGO_SIZE_JSON="$json"
@@ -138,6 +149,9 @@ document = {
     "native": {
         "summary": "summary.md",
         "tsv": "total-bytes.tsv",
+        "timingSummary": "timing-summary.md",
+        "buildTimes": "build-times.tsv",
+        "downloadTimings": "download-timings.log",
         "rawDir": "raw",
     },
 }
@@ -148,3 +162,5 @@ with open(output, "w", encoding="utf-8") as f:
 PY
 
 cat "$summary"
+printf "\n"
+cat "$timing_summary"

@@ -22,7 +22,9 @@ the plugin configuration does not require a forced `-a` rebuild.
 `llgo-version.env` is the source of truth for the pinned LLGo revision and is
 the only normal push/pull-request trigger. Update `LLGO_COMMIT` to measure a
 new LLGo version. The workflow stores a Markdown summary and TSV result as an
-artifact.
+artifact. The summary also contains Bent's native per-case build timings;
+`build-times.tsv`, `timing-summary.md`, `download-timings.log`, and raw
+`.build` files are retained for diagnosing slow downloads or builds.
 
 
 ## Publishing and history

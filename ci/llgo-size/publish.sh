@@ -49,8 +49,14 @@ mkdir -p "$run_dir/raw"
 cp "$result_json" "$run_dir/results.json"
 cp "$results_dir/summary.md" "$run_dir/summary.md"
 cp "$results_dir/total-bytes.tsv" "$run_dir/total-bytes.tsv"
+cp "$results_dir/timing-summary.md" "$run_dir/timing-summary.md"
+cp "$results_dir/build-times.tsv" "$run_dir/build-times.tsv"
+cp "$results_dir/download-timings.log" "$run_dir/download-timings.log"
 if compgen -G "$results_dir/raw/*.benchsize" > /dev/null; then
   cp "$results_dir/raw/"*.benchsize "$run_dir/raw/"
+fi
+if compgen -G "$results_dir/raw/*.build" > /dev/null; then
+  cp "$results_dir/raw/"*.build "$run_dir/raw/"
 fi
 
 python3 - "$pages_dir/data" <<'PY'
