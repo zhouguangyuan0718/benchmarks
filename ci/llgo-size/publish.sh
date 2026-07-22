@@ -37,7 +37,14 @@ print(key)
 PY
 )
 
-cp "$result_json" "$pages_dir/data/runs/$run_key.json"
+run_dir="$pages_dir/data/runs/$run_key"
+mkdir -p "$run_dir/raw"
+cp "$result_json" "$run_dir/results.json"
+cp "$results_dir/summary.md" "$run_dir/summary.md"
+cp "$results_dir/total-bytes.tsv" "$run_dir/total-bytes.tsv"
+if compgen -G "$results_dir/raw/*.benchsize" > /dev/null; then
+  cp "$results_dir/raw/"*.benchsize "$run_dir/raw/"
+fi
 
 python3 - "$pages_dir/data" <<'PY'
 import glob
@@ -48,11 +55,11 @@ from datetime import datetime, timezone
 
 data_dir = sys.argv[1]
 runs = []
-for path in glob.glob(os.path.join(data_dir, "runs", "*.json")):
+for path in glob.glob(os.path.join(data_dir, "runs", "*", "results.json")):
     with open(path, encoding="utf-8") as f:
         document = json.load(f)
     run = document.get("run", {})
-    key = os.path.splitext(os.path.basename(path))[0]
+    key = os.path.basename(os.path.dirname(path))
     runs.append({
         "key": key,
         "id": run.get("id", ""),
@@ -65,7 +72,7 @@ for path in glob.glob(os.path.join(data_dir, "runs", "*.json")):
         "goVersion": run.get("goVersion", ""),
         "llvmVersion": run.get("llvmVersion", ""),
         "workflowUrl": run.get("workflowUrl", ""),
-        "path": "runs/" + key + ".json",
+        "path": "runs/" + key + "/results.json",
     })
 runs.sort(key=lambda item: item["createdAt"], reverse=True)
 
