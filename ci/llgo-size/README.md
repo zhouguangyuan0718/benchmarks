@@ -22,13 +22,19 @@ The required suite set explicitly includes `dustin_humanize`'s `BenchmarkParseBi
 report fails instead of silently publishing a partial result if any required
 suite is absent.
 
-`llgo-version.env` is the source of truth for the pinned LLGo, Go, and LLVM
-versions. Update `LLGO_COMMIT` to measure a new LLGo version. The workflow
-also runs when Bent itself changes, so its compiler integration remains
-covered. The workflow stores a Markdown summary and TSV result as an
-artifact. The summary also contains Bent's native per-case build timings;
-`build-times.tsv`, `timing-summary.md`, `download-timings.log`, and raw
-`.build` files are retained for diagnosing slow downloads or builds.
+`llgo-version.env` supplies the default pinned LLGo, Go, and LLVM versions for
+branch and manual runs. The workflow also runs when Bent itself changes, so its
+compiler integration remains covered. The workflow stores a Markdown summary
+and TSV result as an artifact. The summary also contains Bent's native per-case
+build timings; `build-times.tsv`, `timing-summary.md`, `download-timings.log`,
+and raw `.build` files are retained for diagnosing slow downloads or builds.
+
+The `llgo-main-updated` repository-dispatch event from `xgo-dev/llgo` replaces
+the default pin with its complete `llgo_commit` for that run. That exact commit
+is retained in `results.json` and the Pages history, so every LLGo `main`
+update has a comparable data point without committing a moving pin back to
+this repository. GitHub requires the receiver workflow to be on the
+benchmarks repository's default branch before it can receive this event.
 The workflow sources `timing.sh` for its shared CI step timing output.
 It invokes Bent with four configurable build workers (`BENT_BUILD_WORKERS=4`);
 set that environment value to `1` to reproduce a serial build.

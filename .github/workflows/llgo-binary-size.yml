@@ -13,7 +13,17 @@ on:
       - ci/llgo-size/site/**
       - ci/llgo-size/publish-site.sh
       - .github/workflows/llgo-binary-size-pages.yml
+  # GitHub evaluates repository-dispatch workflows from the receiving
+  # repository's default branch. Merge this workflow there before enabling
+  # the sender in xgo-dev/llgo.
+  repository_dispatch:
+    types: [llgo-main-updated]
   workflow_dispatch:
+    inputs:
+      llgo_commit:
+        description: Optional full xgo-dev/llgo commit SHA to benchmark
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -30,10 +40,40 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Read pinned toolchain versions
+        env:
+          DISPATCH_SOURCE_REPOSITORY: ${{ github.event.client_payload.source_repository }}
+          DISPATCH_LLGO_REPOSITORY: ${{ github.event.client_payload.llgo_repository }}
+          DISPATCH_LLGO_COMMIT: ${{ github.event.client_payload.llgo_commit }}
+          MANUAL_LLGO_COMMIT: ${{ inputs.llgo_commit }}
         run: |
+          set -euo pipefail
           set -a
           source ci/llgo-size/llgo-version.env
           set +a
+
+          # The dispatched SHA is the run's runtime pin and is retained in
+          # results.json / Pages. Restrict automatic events to official LLGo.
+          if [[ "$GITHUB_EVENT_NAME" == "repository_dispatch" ]]; then
+            if [[ "$DISPATCH_SOURCE_REPOSITORY" != "xgo-dev/llgo" || \
+                  "$DISPATCH_LLGO_REPOSITORY" != "xgo-dev/llgo" ]]; then
+              echo "refusing binary-size dispatch from ${DISPATCH_SOURCE_REPOSITORY:-unknown}" >&2
+              exit 1
+            fi
+            if [[ ! "$DISPATCH_LLGO_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "invalid dispatched LLGo commit: ${DISPATCH_LLGO_COMMIT:-missing}" >&2
+              exit 1
+            fi
+            LLGO_REPOSITORY="$DISPATCH_LLGO_REPOSITORY"
+            LLGO_COMMIT="$DISPATCH_LLGO_COMMIT"
+          elif [[ -n "$MANUAL_LLGO_COMMIT" ]]; then
+            if [[ ! "$MANUAL_LLGO_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "manual LLGo commit must be a full 40-character SHA" >&2
+              exit 1
+            fi
+            LLGO_REPOSITORY=xgo-dev/llgo
+            LLGO_COMMIT="$MANUAL_LLGO_COMMIT"
+          fi
+
           printf 'LLGO_REPOSITORY=%s\n' "$LLGO_REPOSITORY" >> "$GITHUB_ENV"
           printf 'LLGO_COMMIT=%s\n' "$LLGO_COMMIT" >> "$GITHUB_ENV"
           printf 'GO_VERSION=%s\n' "$GO_VERSION" >> "$GITHUB_ENV"
@@ -131,7 +171,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish binary-size history to Pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/ci/llgo-binary-size'
+        if: github.event_name == 'repository_dispatch' || (github.event_name != 'pull_request' && github.ref == 'refs/heads/ci/llgo-binary-size')
         env:
           PAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -145,7 +185,7 @@ jobs:
             "$pages_dir" \
             ci/llgo-size/site
   deploy-pages:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/ci/llgo-binary-size'
+    if: github.event_name == 'repository_dispatch' || (github.event_name != 'pull_request' && github.ref == 'refs/heads/ci/llgo-binary-size')
     needs: binary-size
     runs-on: ubuntu-24.04
     permissions:
