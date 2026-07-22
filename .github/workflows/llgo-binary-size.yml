@@ -72,7 +72,7 @@ jobs:
           (
             cd .ci/bent-run
             "$GITHUB_WORKSPACE/.ci/bent" -I
-            "$GITHUB_WORKSPACE/.ci/bent" -a -build-only \
+            "$GITHUB_WORKSPACE/.ci/bent" -build-only \
               -B=benchmarks-llgo-size.toml \
               -C=configurations-llgo-size.toml
           )

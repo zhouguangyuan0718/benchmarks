@@ -14,10 +14,9 @@ package-global readonly `callbackTypes` slice supplies the callback names used
 by `reflect.Value.MethodByName`. It therefore exercises the plugin through the
 same `go test -c` path as every other result.
 
-Bent is invoked with one `-a`. This still builds every benchmark/configuration
-pair exactly once, but forces dependencies to be recompiled by the selected
-LLGo revision instead of reusing potentially stale LLGo package archives. That
-is required for the link-time plugin to see the current MethodByName metadata.
+Every benchmark/configuration pair is built exactly once. LLGo's package cache
+separates archives that contain LTO plugin markers from ordinary archives, so
+the plugin configuration does not require a forced `-a` rebuild.
 
 `llgo-version.env` is the source of truth for the pinned LLGo revision and is
 the only normal push/pull-request trigger. Update `LLGO_COMMIT` to measure a
