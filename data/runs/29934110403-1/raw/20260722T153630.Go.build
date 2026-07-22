@@ -1,0 +1,20 @@
+goos: linux
+goarch: amd64
+goarch: amd64
+toolchain: Go
+BenchmarkToml 1 1507958814 build-real-ns/op 1895510000 build-user-ns/op 235527000 build-sys-ns/op
+goarch: amd64
+toolchain: Go
+BenchmarkDustin_humanize 1 741271472 build-real-ns/op 680463000 build-user-ns/op 106281000 build-sys-ns/op
+goarch: amd64
+toolchain: Go
+BenchmarkAws_restjson 1 3196033852 build-real-ns/op 7052562000 build-user-ns/op 540117000 build-sys-ns/op
+goarch: amd64
+toolchain: Go
+BenchmarkK8s_workqueue 1 938271883 build-real-ns/op 2153890000 build-user-ns/op 196275000 build-sys-ns/op
+goarch: amd64
+toolchain: Go
+BenchmarkUber_zap 1 4629023438 build-real-ns/op 5890643000 build-user-ns/op 384944000 build-sys-ns/op
+goarch: amd64
+toolchain: Go
+BenchmarkGorm_schema 1 4900923593 build-real-ns/op 6028438000 build-user-ns/op 318647000 build-sys-ns/op
