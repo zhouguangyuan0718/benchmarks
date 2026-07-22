@@ -1,7 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-22T13:02:52.546750Z",
+  "generatedAt": "2026-07-22T13:50:25.895181Z",
   "runs": [
+    {
+      "key": "29923518473-1",
+      "id": "29923518473",
+      "attempt": 1,
+      "number": 18,
+      "createdAt": "2026-07-22T13:50:24.274456Z",
+      "sourceCommit": "6563c9658a0d1486d4b266126e31bbdfde71ed5b",
+      "ref": "ci/llgo-binary-size",
+      "llgoCommit": "a94aa2c93b94d0e00663f72700195c1fb2058822",
+      "goVersion": "1.26.2",
+      "llvmVersion": "19",
+      "workflowUrl": "https://github.com/zhouguangyuan0718/benchmarks/actions/runs/29923518473",
+      "path": "runs/29923518473-1/results.json"
+    },
     {
       "key": "29917227390-1",
       "id": "29917227390",

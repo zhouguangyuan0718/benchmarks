@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "format": "bent-benchsize",
+  "run": {
+    "id": "29923518473",
+    "attempt": 1,
+    "number": 18,
+    "createdAt": "2026-07-22T13:50:24.274456Z",
+    "repository": "zhouguangyuan0718/benchmarks",
+    "sourceCommit": "6563c9658a0d1486d4b266126e31bbdfde71ed5b",
+    "ref": "ci/llgo-binary-size",
+    "llgoRepository": "zhouguangyuan0718/llgo",
+    "llgoCommit": "a94aa2c93b94d0e00663f72700195c1fb2058822",
+    "goVersion": "1.26.2",
+    "llvmVersion": "19",
+    "event": "push",
+    "workflowUrl": "https://github.com/zhouguangyuan0718/benchmarks/actions/runs/29923518473"
+  },
+  "configs": [
+    "Go",
+    "LLGoNoLTO",
+    "LLGoFullLTONoGlobalDCE",
+    "LLGoFullLTOGlobalDCE",
+    "LLGoFullLTOGlobalDCEPlugin"
+  ],
+  "metric": "total-bytes",
+  "benchmarks": [
+    {
+      "name": "Aws_restjson",
+      "values": {
+        "Go": 14639564,
+        "LLGoNoLTO": 14955536,
+        "LLGoFullLTONoGlobalDCE": 16255744,
+        "LLGoFullLTOGlobalDCE": 12421416,
+        "LLGoFullLTOGlobalDCEPlugin": 12421480
+      }
+    },
+    {
+      "name": "Gorm_schema",
+      "values": {
+        "Go": 9421659,
+        "LLGoNoLTO": 8271280,
+        "LLGoFullLTONoGlobalDCE": 8762976,
+        "LLGoFullLTOGlobalDCE": 7649528,
+        "LLGoFullLTOGlobalDCEPlugin": 6055640
+      }
+    },
+    {
+      "name": "K8s_workqueue",
+      "values": {
+        "Go": 10168201,
+        "LLGoNoLTO": 12401024,
+        "LLGoFullLTONoGlobalDCE": 13470344,
+        "LLGoFullLTOGlobalDCE": 12870024,
+        "LLGoFullLTOGlobalDCEPlugin": 12870024
+      }
+    },
+    {
+      "name": "Toml",
+      "values": {
+        "Go": 7213510,
+        "LLGoNoLTO": 7099152,
+        "LLGoFullLTONoGlobalDCE": 7520008,
+        "LLGoFullLTOGlobalDCE": 5710608,
+        "LLGoFullLTOGlobalDCEPlugin": 5710544
+      }
+    },
+    {
+      "name": "Uber_zap",
+      "values": {
+        "Go": 8729830,
+        "LLGoNoLTO": 13312016,
+        "LLGoFullLTONoGlobalDCE": 14451840,
+        "LLGoFullLTOGlobalDCE": 10522040,
+        "LLGoFullLTOGlobalDCEPlugin": 10522040
+      }
+    }
+  ],
+  "native": {
+    "summary": "summary.md",
+    "tsv": "total-bytes.tsv",
+    "timingSummary": "timing-summary.md",
+    "buildTimes": "build-times.tsv",
+    "downloadTimings": "download-timings.log",
+    "rawDir": "raw"
+  }
+}

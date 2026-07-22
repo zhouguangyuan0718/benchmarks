@@ -1,0 +1,99 @@
+
+[bent-download] start benchmark=toml cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/toml command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v github.com/BurntSushi/toml@v1.3.2 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading github.com/BurntSushi/toml v1.3.2
+go: added github.com/BurntSushi/toml v1.3.2
+[bent-download] end benchmark=toml status=0 duration_ms=289
+
+[bent-download] start benchmark=aws_restjson cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/aws_restjson command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v github.com/aws/aws-sdk-go/private/protocol/restjson@v1.41.1 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading github.com/aws/aws-sdk-go v1.41.1
+go: downloading github.com/jmespath/go-jmespath v0.4.0
+go: module github.com/aws/aws-sdk-go is deprecated: aws-sdk-go is deprecated. Use aws-sdk-go-v2.
+go: added github.com/aws/aws-sdk-go v1.41.1
+go: added github.com/jmespath/go-jmespath v0.4.0
+[bent-download] end benchmark=aws_restjson status=0 duration_ms=2323
+
+[bent-download] start benchmark=shopify_sarama cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/shopify_sarama command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v github.com/Shopify/sarama@v1.30.0 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading github.com/Shopify/sarama v1.30.0
+go: downloading github.com/eapache/go-resiliency v1.2.0
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/eapache/go-xerial-snappy v0.0.0-20180814174437-776d5712da21
+go: downloading github.com/eapache/queue v1.1.0
+go: downloading github.com/jcmturner/gofork v1.0.0
+go: downloading github.com/jcmturner/gokrb5/v8 v8.4.2
+go: downloading github.com/klauspost/compress v1.13.6
+go: downloading github.com/pierrec/lz4 v2.6.1+incompatible
+go: downloading github.com/rcrowley/go-metrics v0.0.0-20201227073835-cf1acfcdf475
+go: downloading golang.org/x/net v0.0.0-20210917221730-978cfadd31cf
+go: downloading github.com/Shopify/toxiproxy/v2 v2.1.6-0.20210914104332-15ea381dcdae
+go: downloading github.com/fortytw2/leaktest v1.3.0
+go: downloading github.com/stretchr/testify v1.7.0
+go: downloading github.com/golang/snappy v0.0.4
+go: downloading github.com/jcmturner/dnsutils/v2 v2.0.0
+go: downloading github.com/hashicorp/go-uuid v1.0.2
+go: downloading golang.org/x/crypto v0.0.0-20210920023735-84f357641f63
+go: downloading github.com/jcmturner/rpc/v2 v2.0.3
+go: downloading github.com/pmezard/go-difflib v1.0.0
+go: downloading gopkg.in/yaml.v3 v3.0.0-20210107192922-496545a6307b
+go: downloading github.com/jcmturner/aescts/v2 v2.0.0
+go: added github.com/Shopify/sarama v1.30.0
+go: added github.com/davecgh/go-spew v1.1.1
+go: added github.com/eapache/go-resiliency v1.2.0
+go: added github.com/eapache/go-xerial-snappy v0.0.0-20180814174437-776d5712da21
+go: added github.com/eapache/queue v1.1.0
+go: added github.com/golang/snappy v0.0.4
+go: added github.com/hashicorp/go-uuid v1.0.2
+go: added github.com/jcmturner/aescts/v2 v2.0.0
+go: added github.com/jcmturner/dnsutils/v2 v2.0.0
+go: added github.com/jcmturner/gofork v1.0.0
+go: added github.com/jcmturner/gokrb5/v8 v8.4.2
+go: added github.com/jcmturner/rpc/v2 v2.0.3
+go: added github.com/klauspost/compress v1.13.6
+go: added github.com/pierrec/lz4 v2.6.1+incompatible
+go: added github.com/rcrowley/go-metrics v0.0.0-20201227073835-cf1acfcdf475
+go: added golang.org/x/crypto v0.0.0-20210920023735-84f357641f63
+go: added golang.org/x/net v0.0.0-20210917221730-978cfadd31cf
+[bent-download] end benchmark=shopify_sarama status=0 duration_ms=2256
+
+[bent-download] start benchmark=k8s_workqueue cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/k8s_workqueue command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v k8s.io/client-go/util/workqueue@v0.22.2 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading k8s.io/client-go v0.22.2
+go: downloading k8s.io/apimachinery v0.22.2
+go: downloading golang.org/x/time v0.0.0-20210723032227-1f47c861a9ac
+go: downloading github.com/google/go-cmp v0.5.5
+go: downloading k8s.io/klog/v2 v2.9.0
+go: downloading github.com/go-logr/logr v0.4.0
+go: added github.com/go-logr/logr v0.4.0
+go: added golang.org/x/time v0.0.0-20210723032227-1f47c861a9ac
+go: added k8s.io/apimachinery v0.22.2
+go: added k8s.io/client-go v0.22.2
+go: added k8s.io/klog/v2 v2.9.0
+[bent-download] end benchmark=k8s_workqueue status=0 duration_ms=3414
+
+[bent-download] start benchmark=uber_zap cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/uber_zap command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v go.uber.org/zap/zapcore@v1.19.1 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading go.uber.org/zap v1.19.1
+go: downloading go.uber.org/atomic v1.7.0
+go: downloading go.uber.org/multierr v1.6.0
+go: downloading github.com/benbjohnson/clock v1.1.0
+go: downloading github.com/pkg/errors v0.8.1
+go: downloading go.uber.org/goleak v1.1.11-0.20210813005559-691160354723
+go: downloading gopkg.in/yaml.v2 v2.2.8
+go: added go.uber.org/atomic v1.7.0
+go: added go.uber.org/multierr v1.6.0
+go: added go.uber.org/zap v1.19.1
+[bent-download] end benchmark=uber_zap status=0 duration_ms=1477
+
+[bent-download] start benchmark=gorm_schema cwd=/home/runner/work/benchmarks/benchmarks/.ci/bent-run/build/gorm_schema command=/opt/hostedtoolcache/go/1.26.2/x64/bin/go get -d -t -v gorm.io/gorm/schema@v1.31.2 
+go: -d flag is deprecated. -d=true is a no-op
+go: downloading gorm.io/gorm v1.31.2
+go: downloading github.com/jinzhu/inflection v1.0.0
+go: downloading github.com/jinzhu/now v1.1.5
+go: downloading golang.org/x/text v0.20.0
+go: added github.com/jinzhu/inflection v1.0.0
+go: added github.com/jinzhu/now v1.1.5
+go: added golang.org/x/text v0.20.0
+go: added gorm.io/gorm v1.31.2
+[bent-download] end benchmark=gorm_schema status=0 duration_ms=700
