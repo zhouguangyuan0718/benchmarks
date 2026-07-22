@@ -42,6 +42,10 @@ fi
 
 mapfile -t benchmarks < <(find "$bench_dir" -maxdepth 1 -type f -name '*.Go.benchsize' -exec \
   awk '$4 == "total-bytes" { name=$1; sub(/^Benchmark/, "", name); print name }' {} + | sort -u)
+if ((${#benchmarks[@]} == 0)); then
+  echo "no total-bytes benchmark results found in $bench_dir" >&2
+  exit 1
+fi
 for benchmark in "${benchmarks[@]}"; do
   printf '%s' "$benchmark" >> "$tsv"
   printf '| %s |' "$benchmark" >> "$summary"
