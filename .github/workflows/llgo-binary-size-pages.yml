@@ -3,10 +3,11 @@ name: LLGo binary-size Pages
 on:
   push:
     branches:
-      - ci/llgo-binary-size
+      - main
     paths:
       - ci/llgo-size/site/**
       - ci/llgo-size/publish-site.sh
+      - ci/llgo-size/prepare-pages-branch.sh
       - .github/workflows/llgo-binary-size-pages.yml
   workflow_dispatch:
 
@@ -28,9 +29,9 @@ jobs:
         run: |
           set -euo pipefail
           pages_dir="$GITHUB_WORKSPACE/.ci/pages"
-          git clone --depth=1 --branch pages \
-            "https://x-access-token:${PAGES_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            "$pages_dir"
+          bash ci/llgo-size/prepare-pages-branch.sh \
+            "$pages_dir" \
+            "https://x-access-token:${PAGES_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           ci/llgo-size/publish-site.sh "$pages_dir" ci/llgo-size/site
 
   deploy-pages:

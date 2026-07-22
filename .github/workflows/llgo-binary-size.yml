@@ -3,15 +3,17 @@ name: LLGo binary size
 on:
   push:
     branches:
-      - ci/llgo-binary-size
+      - main
     paths-ignore:
       - ci/llgo-size/site/**
       - ci/llgo-size/publish-site.sh
+      - ci/llgo-size/prepare-pages-branch.sh
       - .github/workflows/llgo-binary-size-pages.yml
   pull_request:
     paths-ignore:
       - ci/llgo-size/site/**
       - ci/llgo-size/publish-site.sh
+      - ci/llgo-size/prepare-pages-branch.sh
       - .github/workflows/llgo-binary-size-pages.yml
   # GitHub evaluates repository-dispatch workflows from the receiving
   # repository's default branch. Merge this workflow there before enabling
@@ -171,21 +173,21 @@ jobs:
           if-no-files-found: error
 
       - name: Publish binary-size history to Pages
-        if: github.event_name == 'repository_dispatch' || (github.event_name != 'pull_request' && github.ref == 'refs/heads/ci/llgo-binary-size')
+        if: github.event_name == 'repository_dispatch' || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
         env:
           PAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           pages_dir="$GITHUB_WORKSPACE/.ci/pages"
-          git clone --depth=1 --branch pages \
-            "https://x-access-token:${PAGES_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            "$pages_dir"
+          bash ci/llgo-size/prepare-pages-branch.sh \
+            "$pages_dir" \
+            "https://x-access-token:${PAGES_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           ci/llgo-size/publish.sh \
             .ci/bent-run/results \
             "$pages_dir" \
             ci/llgo-size/site
   deploy-pages:
-    if: github.event_name == 'repository_dispatch' || (github.event_name != 'pull_request' && github.ref == 'refs/heads/ci/llgo-binary-size')
+    if: github.event_name == 'repository_dispatch' || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
     needs: binary-size
     runs-on: ubuntu-24.04
     permissions:

@@ -4,15 +4,16 @@
 
 ## 目标与仓库
 
-- 仓库：`zhouguangyuan0718/benchmarks`
-- 工作分支：`ci/llgo-binary-size`
+- 正式仓库：`xgo-dev/benchmarks`
+- 正式工作分支：`main`
+- 个人调测仓库：`zhouguangyuan0718/benchmarks`（仅保留下面的历史运行记录）
 - 历史/站点源码分支：`pages`
-- 仪表盘地址：https://zhouguangyuan0718.github.io/benchmarks/
-- 目标：对固定版本的 LLGo 构建产物进行二进制大小对比，将每次运行的 JSON 结果固化并在 Pages 上浏览、比较。
+- 仪表盘地址：https://xgo-dev.github.io/benchmarks/（首次部署后可用）
+- 目标：对每次更新到 `xgo-dev/llgo:main` 的精确提交构建二进制大小，将 JSON 结果固化并在 Pages 上浏览、比较。
 
 ## 当前状态快照
 
-最新已推送代码提交为 [6563c96](https://github.com/zhouguangyuan0718/benchmarks/commit/6563c9658a0d1486d4b266126e31bbdfde71ed5b)。
+下表是个人调测阶段的已验证运行记录；正式仓库从首次成功发布开始独立积累历史。
 
 | Run | 提交 | 状态 | 说明 |
 | --- | --- | --- | --- |
@@ -27,7 +28,7 @@
 
 入口工作流：[.github/workflows/llgo-binary-size.yml](../.github/workflows/llgo-binary-size.yml)
 
-1. 读取 [ci/llgo-size/llgo-version.env](../ci/llgo-size/llgo-version.env) 的 LLGo、Go 和 LLVM 固定版本；LLGo 从 `xgo-dev/llgo:main` 的已记录提交获取。
+1. 读取 [ci/llgo-size/llgo-version.env](../ci/llgo-size/llgo-version.env) 的默认 LLGo、Go 和 LLVM 版本；LLGo `main` 的跨仓库事件会以其精确提交覆盖默认 LLGo pin。
 2. 安装 LLVM 19、构建 LLGo 命令与 LTO plugin。
 3. 用 Bent 对每个 suite 运行 Go + 4 个 LLGo 配置，产出 `benchsize` 的 JSON/TSV/raw 文件；CI 通过 `-j="$BENT_BUILD_WORKERS"` 并发构建，当前值为 4。
 4. [report.sh](../ci/llgo-size/report.sh) 整理结果和构建/下载耗时。
@@ -83,18 +84,18 @@ Invalid attribute group entry (Producer: 'LLVM19.1.1' Reader: 'LLVM 18.1.3')
 - 发布脚本复制 `_config.yml` 并移除旧的 `.nojekyll`。
 - 新 job 使用 `actions/configure-pages@v5`、`actions/jekyll-build-pages@v1`、`actions/upload-pages-artifact@v4`、`actions/deploy-pages@v4`。
 
-仓库 **Settings → Pages → Build and deployment → Source** 已设置为 **GitHub Actions**；#16 和 #18 均已成功完成 `deploy-pages`。
+个人调测仓库已验证该部署链路。正式仓库首次运行前，需要在 **Settings → Pages → Build and deployment → Source** 设置为 **GitHub Actions**；发布脚本会自动创建首个 `pages` 分支。
 
 ## 后续建议
 
-1. 观察更新后的运行：它会固定到 `xgo-dev/llgo:main` 的新提交、使用四个 Bent 构建 worker，并要求六个用例完整结果。
+1. 在 `xgo-dev/llgo` 配置 `BENCHMARKS_DISPATCH_TOKEN` 后，观察每次 `main` 更新自动触发的运行：它会固定到对应提交、使用四个 Bent 构建 worker，并要求六个用例完整结果。
 2. 若运行失败，优先查看其 `binary-size` job 的失败步骤和日志中的 `[toolchain]`、`[timing]`、`[bent-download]` 行。
-3. 成功后检查 Pages 仪表盘是否出现新 run，并比较它与 #18。
+3. 成功后检查 Pages 仪表盘是否出现新 run，并与上一条历史结果比较。
 5. 若仍需缩短时间，优先依据 `build-times.tsv` 和 `timing-summary.md` 找出最慢 suite，再替换单个 suite；不要移除五种编译配置，否则会降低 LTO/GlobalDCE 的对比价值。
 
 ## 常用排查入口
 
-- Actions 列表：https://github.com/zhouguangyuan0718/benchmarks/actions
-- Pages 仪表盘：https://zhouguangyuan0718.github.io/benchmarks/
-- Pages 历史索引：https://zhouguangyuan0718.github.io/benchmarks/data/index.json
+- Actions 列表：https://github.com/xgo-dev/benchmarks/actions
+- Pages 仪表盘：https://xgo-dev.github.io/benchmarks/
+- Pages 历史索引：https://xgo-dev.github.io/benchmarks/data/index.json
 - GitHub Pages 自定义工作流文档：https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages

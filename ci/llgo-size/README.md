@@ -44,4 +44,17 @@ set that environment value to `1` to reproduce a serial build.
 
 The workflow keeps Bent's native benchsize files, the existing Markdown summary, and TSV report in the uploaded artifact. It also emits results.json as a small publication index derived from those native records; the raw files remain the source for detailed inspection.
 
-For pushes to ci/llgo-binary-size and manual runs from that branch, the workflow copies the structured result into the pages branch. The static page at the Pages root lists all published runs and lets you compare any two runs by benchmark and configuration. Pull requests still build and upload an artifact but do not modify the history.
+For pushes to `main`, LLGo merge dispatches, and manual runs from `main`, the
+workflow copies the structured result into the pages branch. The static page at
+the Pages root lists all published runs and lets you compare any two runs by
+benchmark and configuration. Pull requests still build and upload an artifact
+but do not modify the history.
+
+### First-time repository setup
+
+The first publisher run creates the `pages` branch automatically. Before that
+run, configure the repository's Pages source as **GitHub Actions** and allow
+workflows to write repository contents. In `xgo-dev/llgo`, configure
+`BENCHMARKS_DISPATCH_TOKEN` with permission to dispatch to
+`xgo-dev/benchmarks`; this token is required only by the small sender workflow
+that runs after `main` advances.
