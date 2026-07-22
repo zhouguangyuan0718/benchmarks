@@ -16,6 +16,13 @@ if [[ ! -s "$result_json" ]]; then
 fi
 
 mkdir -p "$pages_dir/data/runs"
+for legacy in "$pages_dir"/data/runs/*.json; do
+  [[ -f "$legacy" ]] || continue
+  legacy_key="$(basename "$legacy" .json)"
+  legacy_dir="$pages_dir/data/runs/$legacy_key"
+  mkdir -p "$legacy_dir"
+  mv "$legacy" "$legacy_dir/results.json"
+done
 cp "$site_dir/index.html" "$pages_dir/index.html"
 cp "$site_dir/app.js" "$pages_dir/app.js"
 cp "$site_dir/style.css" "$pages_dir/style.css"
