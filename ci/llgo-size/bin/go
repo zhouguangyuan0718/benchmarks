@@ -8,6 +8,12 @@ if [[ -z "$real_go" || -z "$log_file" ]]; then
   exit 2
 fi
 
+# Bent invokes `go env GOROOT GOVERSION` and consumes its stdout.  Instrument
+# only dependency acquisition, otherwise keep the real Go command transparent.
+if [[ "${1:-}" != "get" ]]; then
+  exec "$real_go" "$@"
+fi
+
 benchmark="${BENT_BENCH:-$(basename "$PWD")}"
 start_ns="$(date +%s%N)"
 {
