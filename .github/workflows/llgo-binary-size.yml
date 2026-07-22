@@ -43,7 +43,8 @@ jobs:
 
       - name: Check out pinned LLGo
         run: |
-          git clone "https://github.com/${LLGO_REPOSITORY}.git" .ci/llgo
+          git clone --filter=blob:none --no-checkout "https://github.com/${LLGO_REPOSITORY}.git" .ci/llgo
+          git -C .ci/llgo fetch --no-tags --depth=1 origin "$LLGO_COMMIT"
           git -C .ci/llgo checkout --detach "$LLGO_COMMIT"
 
       - name: Build LLGo and the LTO plugin
