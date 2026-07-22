@@ -6,9 +6,13 @@ on:
       - ci/llgo-binary-size
     paths-ignore:
       - ci/llgo-size/site/**
+      - ci/llgo-size/publish-site.sh
+      - .github/workflows/llgo-binary-size-pages.yml
   pull_request:
     paths-ignore:
       - ci/llgo-size/site/**
+      - ci/llgo-size/publish-site.sh
+      - .github/workflows/llgo-binary-size-pages.yml
   workflow_dispatch:
 
 permissions:

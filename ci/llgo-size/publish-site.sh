@@ -15,7 +15,7 @@ rm -f "$pages_dir/.nojekyll"
 
 git -C "$pages_dir" config user.name "github-actions[bot]"
 git -C "$pages_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git -C "$pages_dir" add index.html app.js style.css _config.yml .nojekyll
+git -C "$pages_dir" add -A
 if git -C "$pages_dir" diff --cached --quiet; then
   echo "Pages site is already up to date"
 else
