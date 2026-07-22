@@ -26,7 +26,7 @@ function formatDelta(value, base) {
   const percent = base ? (delta / base) * 100 : 0;
   const sign = delta > 0 ? "+" : "";
   const cls = delta > 0 ? "bad" : delta < 0 ? "good" : "flat";
-  return "<span class="" + cls + "">" + sign + delta.toLocaleString() + " B (" + sign + percent.toFixed(2) + "%)</span>";
+  return '<span class="' + cls + '">' + sign + delta.toLocaleString() + " B (" + sign + percent.toFixed(2) + "%)</span>";
 }
 
 function shortSha(value) {
@@ -64,14 +64,14 @@ function fillSelect(select, runs) {
 function renderMeta(newer, baseline) {
   const run = newer.run;
   const workflow = run.workflowUrl
-    ? "<a href="" + escapeHtml(run.workflowUrl) + "">workflow #" + (run.number == null ? run.id : run.number) + "</a>"
+    ? '<a href="' + escapeHtml(run.workflowUrl) + '">workflow #' + (run.number == null ? run.id : run.number) + '</a>'
     : "run " + (run.number == null ? run.id : run.number);
   document.querySelector("#run-meta").innerHTML =
-    "<div><span class="label">Newer</span><strong>" + escapeHtml(dateLabel(run.createdAt)) + "</strong></div>" +
-    "<div><span class="label">LLGo</span><code>" + escapeHtml(shortSha(run.llgoCommit)) + "</code></div>" +
-    "<div><span class="label">Toolchain</span>" + escapeHtml(run.goVersion || "—") + " / LLVM " + escapeHtml(run.llvmVersion || "—") + "</div>" +
-    "<div><span class="label">Link</span>" + workflow + "</div>" +
-    "<div><span class="label">Baseline</span>" + (baseline ? escapeHtml(dateLabel(baseline.run.createdAt)) : "none") + "</div>";
+    '<div><span class="label">Newer</span><strong>' + escapeHtml(dateLabel(run.createdAt)) + "</strong></div>" +
+    '<div><span class="label">LLGo</span><code>' + escapeHtml(shortSha(run.llgoCommit)) + "</code></div>" +
+    '<div><span class="label">Toolchain</span>' + escapeHtml(run.goVersion || "—") + " / LLVM " + escapeHtml(run.llvmVersion || "—") + "</div>" +
+    '<div><span class="label">Link</span>' + workflow + "</div>" +
+    '<div><span class="label">Baseline</span>' + (baseline ? escapeHtml(dateLabel(baseline.run.createdAt)) : "none") + "</div>";
 }
 
 function renderComparison(newer, baseline) {
@@ -83,7 +83,7 @@ function renderComparison(newer, baseline) {
   for (const benchmark of newer.benchmarks || []) {
     const old = baselineByName.get(benchmark.name);
     const row = document.createElement("tr");
-    row.innerHTML = "<th scope="row">" + escapeHtml(benchmark.name) + "</th>" + configs.map(function (config) {
+    row.innerHTML = '<th scope="row">' + escapeHtml(benchmark.name) + "</th>" + configs.map(function (config) {
       const value = benchmark.values[config];
       const oldValue = old && old.values && old.values[config];
       return "<td><strong>" + formatBytes(value) + "</strong>" + (oldValue == null ? "" : "<small>" + formatDelta(value, oldValue) + "</small>") + "</td>";
@@ -99,7 +99,7 @@ function renderHistory(runs) {
   for (const run of runs) {
     const row = document.createElement("tr");
     const link = run.workflowUrl
-      ? "<a href="" + escapeHtml(run.workflowUrl) + "">#" + escapeHtml(run.number == null ? run.id : run.number) + "</a>"
+      ? '<a href="' + escapeHtml(run.workflowUrl) + '">#' + escapeHtml(run.number == null ? run.id : run.number) + "</a>"
       : "#" + escapeHtml(run.number == null ? run.id : run.number);
     row.innerHTML =
       "<td>" + link + "<small>" + escapeHtml(dateLabel(run.createdAt)) + "</small></td>" +
