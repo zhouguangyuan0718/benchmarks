@@ -14,6 +14,14 @@ configs=(
   LLGoFullLTOGlobalDCE
   LLGoFullLTOGlobalDCEPlugin
 )
+expected_benchmarks=(
+  Toml
+  Aws_restjson
+  Dustin_humanize
+  K8s_workqueue
+  Uber_zap
+  Gorm_schema
+)
 
 summary="$result_dir/summary.md"
 tsv="$result_dir/total-bytes.tsv"
@@ -52,6 +60,12 @@ if ((${#benchmarks[@]} == 0)); then
   echo "no total-bytes benchmark results found in $bench_dir" >&2
   exit 1
 fi
+for expected in "${expected_benchmarks[@]}"; do
+  if [[ ! " ${benchmarks[*]} " =~ " ${expected} " ]]; then
+    echo "missing required binary-size benchmark: $expected" >&2
+    exit 1
+  fi
+done
 for benchmark in "${benchmarks[@]}"; do
   printf '%s' "$benchmark" >> "$tsv"
   printf '| %s |' "$benchmark" >> "$summary"

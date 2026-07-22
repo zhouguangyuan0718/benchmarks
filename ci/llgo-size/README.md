@@ -8,9 +8,9 @@ The workflow builds a small Bent subset in five configurations:
 4. LLGo full LTO with GlobalDCE enabled;
 5. LLGo full LTO, GlobalDCE, and the MethodByName LTO plugin.
 
-The Bent suites are `toml`, `aws_restjson`, `shopify_sarama` (its
-`BenchmarkBroker` case), `k8s_workqueue`, `uber_zap`, and `gorm_schema`.
-These cover widely used AWS SDK, Kafka, Kubernetes, Uber, and GORM code. The GORM schema package is a real MethodByName consumer: its
+The Bent suites are `toml`, `aws_restjson`, `dustin_humanize` (its
+`BenchmarkParseBigBytes` case), `k8s_workqueue`, `uber_zap`, and `gorm_schema`.
+These cover widely used AWS SDK, human-readable byte parsing, Kubernetes, Uber, and GORM code. The GORM schema package is a real MethodByName consumer: its
 package-global readonly `callbackTypes` slice supplies the callback names used
 by `reflect.Value.MethodByName`. It therefore exercises the plugin through the
 same `go test -c` path as every other result.
@@ -18,6 +18,9 @@ same `go test -c` path as every other result.
 Every benchmark/configuration pair is built exactly once. LLGo's package cache
 separates archives that contain LTO plugin markers from ordinary archives, so
 the plugin configuration does not require a forced `-a` rebuild.
+The required suite set explicitly includes `dustin_humanize`'s `BenchmarkParseBigBytes`; the
+report fails instead of silently publishing a partial result if any required
+suite is absent.
 
 `llgo-version.env` is the source of truth for the pinned LLGo, Go, and LLVM
 versions. Update `LLGO_COMMIT` to measure a new LLGo version. The workflow
@@ -27,6 +30,8 @@ artifact. The summary also contains Bent's native per-case build timings;
 `build-times.tsv`, `timing-summary.md`, `download-timings.log`, and raw
 `.build` files are retained for diagnosing slow downloads or builds.
 The workflow sources `timing.sh` for its shared CI step timing output.
+It invokes Bent with four configurable build workers (`BENT_BUILD_WORKERS=4`);
+set that environment value to `1` to reproduce a serial build.
 
 
 ## Publishing and history

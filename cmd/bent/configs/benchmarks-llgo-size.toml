@@ -1,7 +1,7 @@
 # A small, stable subset of the Bent suites for binary-size CI.
 #
-# The packages cover AWS SDK request handling, Sarama Kafka client, Kubernetes,
-# logging, TOML, and GORM. They are deliberately limited to keep the five-way compiler matrix
+# The packages cover AWS SDK request handling, human-readable byte parsing,
+# Kubernetes, logging, TOML, and GORM. They are deliberately limited to keep the five-way compiler matrix
 # practical on a GitHub hosted runner, and have been verified against the
 # pinned LLGo revision.
 
@@ -12,8 +12,8 @@
   Name = "aws_restjson"
 
 [[Benchmarks]]
-  Name = "shopify_sarama"
-  Benchmarks = "BenchmarkBroker"
+  Name = "dustin_humanize"
+  Benchmarks = "BenchmarkParseBigBytes"
 
 [[Benchmarks]]
   Name = "k8s_workqueue"

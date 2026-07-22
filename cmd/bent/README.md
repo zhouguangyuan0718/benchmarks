@@ -123,6 +123,9 @@ historic fresh-build default; a configuration may set `UseBuildCache` for a comp
 correctly keyed package cache, and an explicit Bent `-a` still forces a rebuild.
 The `-build-only` flag stops after binary construction and `AfterBuild` collection; it is useful
 for binary-size CI. See `configurations-llgo-size.toml`.
+Use `-j=<workers>` to build independent configuration/benchmark pairs concurrently. Bent defaults
+to one worker for reproducible serial runs; each worker writes a distinct test binary while Bent
+serializes shared result files and GOPATH cleanup.
 A `RunWrapper` command receives the entire command line as arguments, plus the environment variable `BENT_BINARY` set to the filename
 (excluding path) of the binary being run (for example, "uuid_Tip") and `BENT_I` set to the run number for this binary.
 One useful example is `cpuprofile`:
