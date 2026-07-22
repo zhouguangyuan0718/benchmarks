@@ -59,7 +59,7 @@ jobs:
           }
           time_command "APT package index update" sudo apt-get update
           time_command "APT package installation" \
-            sudo apt-get install -y cmake-${LLVM_VERSION} lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-dev ninja-build \
+            sudo apt-get install -y cmake lld-${LLVM_VERSION} llvm-${LLVM_VERSION}-dev ninja-build \
               libuv1-dev libgc-dev libffi-dev
       - name: Check out pinned LLGo
         run: |
