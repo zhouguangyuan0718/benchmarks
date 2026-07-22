@@ -1,0 +1,20 @@
+goos: linux
+goarch: amd64
+goarch: amd64
+toolchain: LLGoFullLTOGlobalDCEPlugin
+BenchmarkToml 1 71067549347 build-real-ns/op 75507877000 build-user-ns/op 3313994000 build-sys-ns/op
+goarch: amd64
+toolchain: LLGoFullLTOGlobalDCEPlugin
+BenchmarkUber_zap 1 117884817417 build-real-ns/op 129922146000 build-user-ns/op 3292483000 build-sys-ns/op
+goarch: amd64
+toolchain: LLGoFullLTOGlobalDCEPlugin
+BenchmarkAws_restjson 1 132881533724 build-real-ns/op 146765825000 build-user-ns/op 3030919000 build-sys-ns/op
+goarch: amd64
+toolchain: LLGoFullLTOGlobalDCEPlugin
+BenchmarkK8s_workqueue 1 91260213392 build-real-ns/op 102079360000 build-user-ns/op 2400048000 build-sys-ns/op
+goarch: amd64
+toolchain: LLGoFullLTOGlobalDCEPlugin
+BenchmarkHugo_hugolib 1 661838390411 build-real-ns/op 723680732000 build-user-ns/op 9788943000 build-sys-ns/op
+goarch: amd64
+toolchain: LLGoFullLTOGlobalDCEPlugin
+BenchmarkGorm_schema 1 48560190826 build-real-ns/op 54889448000 build-user-ns/op 1768042000 build-sys-ns/op
