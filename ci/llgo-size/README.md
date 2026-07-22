@@ -8,8 +8,9 @@ The workflow builds a small Bent subset in five configurations:
 4. LLGo full LTO with GlobalDCE enabled;
 5. LLGo full LTO, GlobalDCE, and the MethodByName LTO plugin.
 
-The Bent suites are `toml`, `semver`, `bloom_bloom`, `cespare_mph`, `uber_zap`,
-and `gorm_schema`. The GORM schema package is a real MethodByName consumer: its
+The Bent suites are `toml`, `aws_restjson`, `hugo_hugolib`, `k8s_workqueue`,
+`uber_zap`, and `gorm_schema`. These cover widely used AWS SDK, Hugo,
+Kubernetes, Uber, and GORM code. The GORM schema package is a real MethodByName consumer: its
 package-global readonly `callbackTypes` slice supplies the callback names used
 by `reflect.Value.MethodByName`. It therefore exercises the plugin through the
 same `go test -c` path as every other result.

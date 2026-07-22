@@ -1,21 +1,21 @@
 # A small, stable subset of the Bent suites for binary-size CI.
 #
-# The packages cover parsing, version handling, probabilistic data structures,
-# hashing, and logging. They are deliberately limited to keep the five-way
-# compiler matrix practical on a GitHub hosted runner, and have been verified
-# against the pinned LLGo revision.
+# The packages cover AWS SDK request handling, Hugo, Kubernetes, logging, and
+# GORM. They are deliberately limited to keep the five-way compiler matrix
+# practical on a GitHub hosted runner, and have been verified against the
+# pinned LLGo revision.
 
 [[Benchmarks]]
   Name = "toml"
 
 [[Benchmarks]]
-  Name = "semver"
+  Name = "aws_restjson"
 
 [[Benchmarks]]
-  Name = "bloom_bloom"
+  Name = "hugo_hugolib"
 
 [[Benchmarks]]
-  Name = "cespare_mph"
+  Name = "k8s_workqueue"
 
 [[Benchmarks]]
   Name = "uber_zap"
