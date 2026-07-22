@@ -118,6 +118,9 @@ A sample configuration entry with all the options supplied:
 The `Gc...` attributes apply to the test or benchmark compilation, the `Run...` attributes apply to the test or benchmark run.
 A configuration may set `Compiler` to an alternate Go-compatible compiler command. Bent invokes
 `<Compiler> test` directly and skips copying/installing a Go toolchain root for that configuration.
+Set `OmitVetFlag` only when that command does not accept Go's `-vet=off` flag. Bent keeps its
+historic fresh-build default; a configuration may set `UseBuildCache` for a compiler with a
+correctly keyed package cache, and an explicit Bent `-a` still forces a rebuild.
 The `-build-only` flag stops after binary construction and `AfterBuild` collection; it is useful
 for binary-size CI. See `configurations-llgo-size.toml`.
 A `RunWrapper` command receives the entire command line as arguments, plus the environment variable `BENT_BINARY` set to the filename
@@ -199,4 +202,3 @@ and feeds the log (with all the embedded phase timings) to [phase-times](https:/
 to help spot any bad performance trends in the new CL.
 The resulting CSVs can be [imported into a spreadsheet and graphed](https://docs.google.com/spreadsheets/d/1f1rTX73ett6iKMb5LuNpnG78T7CLucQAHRKBZuI23Q4/edit?usp=sharing)
 (select the "Test" sheet and scroll down below the vast table of numbers, there is a pretty chart).
-

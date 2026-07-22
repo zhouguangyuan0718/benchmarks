@@ -25,22 +25,24 @@ import (
 // initiate a bent run. These structures are read from a .toml file at
 // boot-time.
 type Configuration struct {
-	Name        string   // Short name used for binary names, mention on command line
-	Root        string   // Specific Go root to use for this trial
-	Compiler    string   // Optional go-compatible compiler command; defaults to Go from Root
-	PgoGen      string   // Name of sub-directory to put profiles for later loading
-	PgoUse      string   // Name of sub-directory to take generated profile files
-	BuildFlags  []string // BuildFlags supplied to 'go test -c' for building (e.g., "-p 1")
-	AfterBuild  []string // Array of commands to run, output of all commands for a configuration (across binaries) is collected in <runstamp>.<config>.<cmd>
-	GcFlags     string   // GcFlags supplied to 'go test -c' for building
-	LdFlags     string   // LdFlags supplied to 'go test -c' for building
-	GcEnv       []string // Environment variables supplied to 'go test -c' for building
-	RunFlags    []string // Extra flags passed to the test binary
-	RunEnv      []string // Extra environment variables passed to the test binary
-	RunWrapper  []string // (Outermost) Command and args to precede whatever the operation is; may fail in the sandbox.
-	Disabled    bool     // True if this configuration is temporarily disabled
-	benchWriter *os.File
-	rootCopy    string // The contents of GOROOT are copied here to allow benchmarking of just the test compilation.
+	Name          string   // Short name used for binary names, mention on command line
+	Root          string   // Specific Go root to use for this trial
+	Compiler      string   // Optional go-compatible compiler command; defaults to Go from Root
+	OmitVetFlag   bool     // Do not pass Go's -vet=off flag to this compiler
+	UseBuildCache bool     // Reuse package-cache entries unless Bent's -a flag is explicitly requested
+	PgoGen        string   // Name of sub-directory to put profiles for later loading
+	PgoUse        string   // Name of sub-directory to take generated profile files
+	BuildFlags    []string // BuildFlags supplied to 'go test -c' for building (e.g., "-p 1")
+	AfterBuild    []string // Array of commands to run, output of all commands for a configuration (across binaries) is collected in <runstamp>.<config>.<cmd>
+	GcFlags       string   // GcFlags supplied to 'go test -c' for building
+	LdFlags       string   // LdFlags supplied to 'go test -c' for building
+	GcEnv         []string // Environment variables supplied to 'go test -c' for building
+	RunFlags      []string // Extra flags passed to the test binary
+	RunEnv        []string // Extra environment variables passed to the test binary
+	RunWrapper    []string // (Outermost) Command and args to precede whatever the operation is; may fail in the sandbox.
+	Disabled      bool     // True if this configuration is temporarily disabled
+	benchWriter   *os.File
+	rootCopy      string // The contents of GOROOT are copied here to allow benchmarking of just the test compilation.
 }
 
 var dirs *directories // constant across all configurations, useful in other contexts.
@@ -74,6 +76,20 @@ func (c *Configuration) goCommandCopy() string {
 		gocmd = path.Join(c.rootCopy, "bin", gocmd)
 	}
 	return gocmd
+}
+
+func (config *Configuration) testCommandArgs(randomizingBinaries bool) []string {
+	args := []string{"test"}
+	if !config.OmitVetFlag {
+		args = append(args, "-vet=off")
+	}
+	args = append(args, "-c")
+	// Preserve Bent's historic default of a fresh build. Configurations which
+	// can safely share a cache may opt in, while an explicit -a always wins.
+	if !randomizingBinaries && (!config.UseBuildCache || explicitAll != 0) {
+		args = append(args, "-a")
+	}
+	return args
 }
 
 func (config *Configuration) createFilesForLater() {
@@ -165,13 +181,7 @@ func (config *Configuration) compileOne(bench *Benchmark, cwd string, count int,
 	gocmd := config.goCommandCopy()
 	gopath := path.Join(cwd, "gopath")
 
-	args := []string{"test"}
-	// llgo's test command does not accept the Go command's -vet flag.
-	if config.Compiler == "" {
-		args = append(args, "-vet=off")
-	}
-	args = append(args, "-c")
-	cmd := exec.Command(gocmd, args...)
+	cmd := exec.Command(gocmd, config.testCommandArgs(randomizingBinaries)...)
 	compileTo := path.Join(dirs.wd, dirs.testBinDir, config.benchName(bench, count, randomizingBinaries))
 
 	cmd.Env = DefaultEnv()
@@ -197,9 +207,6 @@ func (config *Configuration) compileOne(bench *Benchmark, cwd string, count int,
 
 	cmd.Args = append(cmd.Args, "-o", compileTo)
 	cmd.Args = append(cmd.Args, sliceExpandEnv(bench.BuildFlags, cmd.Env)...)
-	// Keep the package cache usable across configurations.  Callers that need a
-	// forced rebuild can still pass Bent's explicit -a flag; ordinary size runs
-	// should compile each configuration once without invalidating the cache.
 	cmd.Args = append(cmd.Args, sliceExpandEnv(config.BuildFlags, cmd.Env)...)
 
 	if config.PgoUse != "" {

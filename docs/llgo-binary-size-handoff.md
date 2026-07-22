@@ -38,6 +38,7 @@
 - [Bent suites](../cmd/bent/configs/benchmarks-llgo-size.toml)
 - [五种编译配置](../cmd/bent/configs/configurations-llgo-size.toml)
 - [结果发布脚本](../ci/llgo-size/publish.sh)
+- [工作流计时 helper](../ci/llgo-size/timing.sh)
 - [仪表盘页面](../ci/llgo-size/site/index.html)
 - [仪表盘脚本](../ci/llgo-size/site/app.js)
 - [Jekyll 配置](../ci/llgo-size/site/_config.yml)

@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"reflect"
 	"runtime"
 	"testing"
 )
@@ -31,6 +32,51 @@ func TestMain(m *testing.M) {
 	}
 	defer os.RemoveAll(dir)
 	m.Run()
+}
+
+func TestConfigurationTestCommandArgs(t *testing.T) {
+	originalExplicitAll := explicitAll
+	defer func() { explicitAll = originalExplicitAll }()
+
+	tests := []struct {
+		name          string
+		configuration Configuration
+		randomizing   bool
+		explicitAll   counterFlag
+		want          []string
+	}{
+		{
+			name: "default fresh build",
+			want: []string{"test", "-vet=off", "-c", "-a"},
+		},
+		{
+			name:          "cached alternate compiler",
+			configuration: Configuration{OmitVetFlag: true, UseBuildCache: true},
+			want:          []string{"test", "-c"},
+		},
+		{
+			name:          "explicit a overrides cache opt in",
+			configuration: Configuration{OmitVetFlag: true, UseBuildCache: true},
+			explicitAll:   1,
+			want:          []string{"test", "-c", "-a"},
+		},
+		{
+			name:        "randomized builds never force a",
+			randomizing: true,
+			explicitAll: 1,
+			want:        []string{"test", "-vet=off", "-c"},
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			explicitAll = test.explicitAll
+			got := test.configuration.testCommandArgs(test.randomizing)
+			if !reflect.DeepEqual(got, test.want) {
+				t.Fatalf("testCommandArgs() = %q, want %q", got, test.want)
+			}
+		})
+	}
 }
 
 // bentCmd returns a "bent" command (that is implemented by rerunning the current program after setting
